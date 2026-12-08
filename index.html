@@ -3,219 +3,236 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yunus Emre Yılmaz</title>
-<meta name="description" content="Yunus Emre Yılmaz — Elektrik-Elektronik Mühendisliği öğrencisi. Gömülü sistemler, çoklu mobil robotlar, insansız deniz aracı elektroniği ve Linux donanım araçları.">
-<meta name="theme-color" content="#f3f5f7">
+<title>Yunus Emre Yılmaz — Donanım, Robotik &amp; 3D Mühendislik Portföyü</title>
+<meta name="description" content="Yunus Emre Yılmaz — Elektrik-Elektronik Mühendisliği öğrencisi. Etkileşimli proje mockupları ve 360° 3D donanım modelleri.">
+<meta name="theme-color" content="#080a0f">
 <link rel="icon" href="avatar.png" type="image/png">
-<link rel="alternate" media="only screen and (max-width: 768px)" href="mobile.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <script>
 (function () {
-  var params = new URLSearchParams(location.search);
-  if (params.get('view') === 'desktop') sessionStorage.setItem('yey-view', 'desktop');
-  if (params.get('view') === 'mobile') {
-    sessionStorage.setItem('yey-view', 'mobile');
-    location.replace('mobile.html' + location.hash);
-    return;
-  }
-  var pref = sessionStorage.getItem('yey-view');
-  var isMobile = window.matchMedia('(max-width: 768px)').matches || /Android|iPhone|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent);
-  if (pref !== 'desktop' && isMobile) {
-    location.replace('mobile.html' + location.hash);
-    return;
-  }
-  var saved = localStorage.getItem('theme');
-  var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  var saved = localStorage.getItem('yey-theme') || localStorage.getItem('theme');
+  var theme = saved || 'dark';
   document.documentElement.dataset.theme = theme;
 })();
 </script>
-<link rel="stylesheet" href="assets/css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./assets/vendor/three.module.min.js"
+  }
+}
+</script>
+<link rel="stylesheet" href="assets/css/portfolio.css">
 </head>
 <body>
 
-<a class="skip-link" href="#content" data-i="skip">İçeriğe geç</a>
+<a class="skip-link" href="#workbench" data-i="skip">İçeriğe geç</a>
 
-<div class="shell">
-  <!-- Sticky Identity Rail -->
-  <aside class="rail">
-    <div class="rail-inner">
-      <div class="identity">
-        <img class="avatar" src="avatar.png" alt="Yunus Emre Yılmaz" width="84" height="84">
-        <div class="id-text">
-          <h1>Yunus Emre Yılmaz</h1>
-          <p class="role" data-i="role"></p>
+<header class="site-header">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#top">
+      <img src="avatar.png" alt="Yunus Emre Yılmaz" width="34" height="34">
+      <div class="brand-meta">
+        <span class="brand-name">Yunus Emre Yılmaz</span>
+        <span class="brand-tag" data-i="brandTag">EEM · Gömülü &amp; Linux</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#workbench" data-i="navWorkshop">3D &amp; Mockup Atölyesi</a>
+      <a href="#focus" data-i="navFocus">Mühendislik Odağı</a>
+      <a href="#contact" data-i="navContact">İletişim</a>
+      <a href="https://omenspace.github.io" target="_blank" rel="noopener">OMEN Space</a>
+    </nav>
+
+    <div class="hdr-tools">
+      <div class="lang-group" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn on" data-lang="tr">TR</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="de">DE</button>
+      </div>
+      <button type="button" id="themeBtn" class="icon-btn" aria-label="Toggle color theme">
+        <svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+      </button>
+      <button type="button" id="menuBtn" class="icon-btn menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <a href="#workbench" data-i="navWorkshop">3D &amp; Mockup Atölyesi</a>
+    <a href="#focus" data-i="navFocus">Mühendislik Odağı</a>
+    <a href="#contact" data-i="navContact">İletişim</a>
+    <a href="https://omenspace.github.io" target="_blank" rel="noopener">OMEN Space</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-card">
+        <div>
+          <span class="eyebrow"><i class="eyebrow-dot" aria-hidden="true"></i><span data-i="eyebrow">MAKÜ · Elektrik-Elektronik Mühendisliği · Denizli / Burdur</span></span>
+          <h1 data-i="heroTitle">Donanım mimarisi, gömülü robotik ve etkileşimli 3D sistem tasarımları.</h1>
+          <p class="hero-lead" data-i-html="bio1"></p>
+          <p class="hero-sub" data-i-html="bio2"></p>
+          <div class="hero-actions">
+            <a href="#workbench" class="btn btn-primary" data-i="ctaWorkshop">Atölyeyi İncele</a>
+            <a href="https://github.com/yunusemreyl" target="_blank" rel="noopener" class="btn">GitHub</a>
+            <a href="#contact" class="btn" data-i="ctaContact">İletişime Geç</a>
+          </div>
         </div>
-      </div>
 
-      <div class="bio">
-        <p data-i="bio1"></p>
-        <p data-i="bio2"></p>
-      </div>
-
-      <nav class="rail-nav" aria-label="Section navigation">
-        <a href="#projects" class="on" data-sec="projects" data-i="n_proj">Projeler</a>
-        <a href="#focus" data-sec="focus" data-i="n_work">Çalışma alanları</a>
-        <a href="#contact" data-sec="contact" data-i="n_contact">İletişim</a>
-      </nav>
-
-      <div class="rail-links">
-        <a href="mailto:ye.yilmaz@outlook.com" class="ext-link">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          <span>ye.yilmaz@outlook.com</span>
-        </a>
-        <a href="https://github.com/yunusemreyl" target="_blank" rel="noopener" class="ext-link">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-          <span>github.com/yunusemreyl</span>
-        </a>
-        <a href="https://www.linkedin.com/in/yunusemreyl" target="_blank" rel="noopener" class="ext-link">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-          <span>linkedin.com/in/yunusemreyl</span>
-        </a>
-      </div>
-
-      <div class="rail-controls">
-        <div class="lang" role="group" aria-label="Language">
-          <button type="button" data-l="tr">TR</button>
-          <button type="button" data-l="en">EN</button>
-          <button type="button" data-l="de">DE</button>
-          <button type="button" data-l="ar">AR</button>
-        </div>
-        <div class="rail-actions">
-          <button class="icon-btn theme-btn" type="button" aria-label="Toggle theme">
-            <svg class="ic-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
-            <svg class="ic-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          </button>
-          <a href="mobile.html?view=mobile" class="view-switch" data-i="view_mobile" title="Mobile edition">Mobil</a>
+        <div class="hero-metrics">
+          <div class="metric-box">
+            <span class="metric-k" data-i="m1k">Bitirme Projesi</span>
+            <span class="metric-v" data-i="m1v">RAAS Test Platformu</span>
+            <span class="metric-sub" data-i="m1s">50.000 ₺ MAKÜ Hibe · TEKNOFEST Yarı Final</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-k" data-i="m2k">TEKNOFEST Ekibi</span>
+            <span class="metric-v" data-i="m2v">Automarine (USV)</span>
+            <span class="metric-sub" data-i="m2s">Elektronik Sorumlusu · PDB &amp; IP67</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-k" data-i="m3k">Açık Kaynak</span>
+            <span class="metric-v" data-i="m3v">OMEN Space v2.8.1</span>
+            <span class="metric-sub" data-i="m3s">Rust · C (DKMS) · GTK4 · 106 Model</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-k" data-i="m4k">Donanım &amp; Yazılım</span>
+            <span class="metric-v" data-i="m4v">ESP32 · STM32 · Linux</span>
+            <span class="metric-sub" data-i="m4s">Gerçek Donanım Doğrulaması</span>
+          </div>
         </div>
       </div>
     </div>
-  </aside>
+  </section>
 
-  <!-- Main Technical Ledger -->
-  <main id="content" class="content">
-    <section id="projects" class="block">
-      <div class="block-head">
-        <h2 data-i="n_proj">Projeler</h2>
-        <div class="filters" role="tablist" aria-label="Project categories">
-          <button type="button" class="filter-btn on" role="tab" aria-selected="true" data-filter="all" data-i="f_all">Tümü</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="hardware" data-i="f_hw">Robotik &amp; Elektronik</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="software" data-i="f_sw">Linux &amp; Yazılım</button>
+  <section id="workbench" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i="secWorkshop">360° 3D Tasarım ve Etkileşimli Proje Mockup Atölyesi</h2>
+          <p class="sec-sub" data-i="secWorkshopSub"></p>
+        </div>
+        <div class="filter-row" role="tablist" aria-label="Project categories">
+          <button type="button" class="pill-btn on" role="tab" aria-selected="true" data-filter="all" data-i="fAll">Tümü (5)</button>
+          <button type="button" class="pill-btn" role="tab" aria-selected="false" data-filter="hardware" data-i="fHw">Robotik &amp; Elektronik</button>
+          <button type="button" class="pill-btn" role="tab" aria-selected="false" data-filter="software" data-i="fSw">Linux &amp; Yazılım</button>
         </div>
       </div>
 
-      <div class="project-ledger">
-        <article class="entry entry-active" data-cat="hardware">
-          <div class="entry-rail">
-            <span class="status-tag active" data-i="st_active">Aktif</span>
-            <span class="entry-period" data-i="m_auto"></span>
-          </div>
-          <div class="entry-body">
-            <h3 data-i="t_auto"></h3>
-            <p data-i="p_auto"></p>
-            <div class="spec-line" data-i="d_auto"></div>
-          </div>
-        </article>
+      <div id="projectTabs" class="project-tabs"></div>
 
-        <article class="entry entry-active" data-cat="hardware">
-          <div class="entry-rail">
-            <span class="status-tag active" data-i="st_grad">Bitirme</span>
-            <span class="entry-period" data-i="m_raas"></span>
-          </div>
-          <div class="entry-body">
-            <h3 data-i="t_raas"></h3>
-            <p data-i="p_raas"></p>
-            <div class="spec-line" data-i="d_raas"></div>
-          </div>
-        </article>
+      <div class="pane-switcher">
+        <button type="button" class="pill-btn on" data-pane="3d" data-i="pane3d">360° 3D Tasarım</button>
+        <button type="button" class="pill-btn" data-pane="mockup" data-i="paneMockup">Etkileşimli Mockup</button>
+      </div>
 
-        <article class="entry" data-cat="software">
-          <div class="entry-rail">
-            <span class="status-tag" data-i="st_oss">Açık Kaynak</span>
-            <span class="entry-period" data-i="m_omen"></span>
+      <div class="workbench-shell">
+        <div class="wb-banner">
+          <div class="wb-title-wrap">
+            <h3 id="wbTitle">Automarine</h3>
+            <p id="wbDesc"></p>
           </div>
-          <div class="entry-body">
-            <h3><bdi>OMEN Space</bdi></h3>
-            <p data-i="p_omen"></p>
-            <div class="spec-line" data-i="d_omen"></div>
-            <div class="entry-links">
-              <a href="https://omenspace.github.io" target="_blank" rel="noopener">omenspace.github.io</a>
-              <a href="https://github.com/yunusemreyl/omen-space" target="_blank" rel="noopener">GitHub</a>
+          <div id="wbBadges" class="wb-badges"></div>
+        </div>
+
+        <div id="wbGrid" class="wb-grid" data-mobile-pane="3d">
+          <div class="panel-3d">
+            <div id="viewerStage" class="viewport-stage" tabindex="0" aria-label="Interactive 360 degree 3D hardware viewer">
+              <div class="hud-overlay">
+                <div class="hud-top">
+                  <span class="sim-tag" data-i="simBadge">Mimari 3D Model &amp; Etkileşimli Simülasyon</span>
+                  <span class="orbit-hint" data-i="orbitHint">Sürükle: 360° · Tekerlek: Yakınlaş</span>
+                </div>
+                <div id="hotspotLayer" class="hotspot-layer"></div>
+                <div class="hotspot-card" aria-live="polite">
+                  <div>
+                    <strong id="hotspotTitle">1. Elektronik Bölmesi</strong>
+                    <p id="hotspotDesc"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-3d">
+              <div class="explode-ctrl">
+                <label for="explodeRange"><span data-i="explodeLabel">Patlatılmış Görünüm</span> <span id="explodePct" class="mono">0%</span></label>
+                <input id="explodeRange" type="range" min="0" max="100" value="0">
+              </div>
+              <div class="btn-group-3d">
+                <button type="button" id="orbLeftBtn" class="ctrl-btn" aria-label="Orbit left">&larr;</button>
+                <button type="button" id="orbRightBtn" class="ctrl-btn" aria-label="Orbit right">&rarr;</button>
+                <button type="button" id="zoomInBtn" class="ctrl-btn" aria-label="Zoom in">+</button>
+                <button type="button" id="zoomOutBtn" class="ctrl-btn" aria-label="Zoom out">&minus;</button>
+                <button type="button" id="wireBtn" class="ctrl-btn" aria-pressed="false" data-i="wireBtn">Kafes (X-Ray)</button>
+                <button type="button" id="motionBtn" class="ctrl-btn on" aria-pressed="true" data-i="motionBtn">Canlı Hareket</button>
+                <button type="button" id="reset3dBtn" class="ctrl-btn" data-i="resetBtn">Sıfırla</button>
+              </div>
             </div>
           </div>
-        </article>
 
-        <article class="entry" data-cat="hardware">
-          <div class="entry-rail">
-            <span class="status-tag muted" data-i="st_arch">Tamamlandı</span>
-            <span class="entry-period" data-i="m_drone"></span>
-          </div>
-          <div class="entry-body">
-            <h3 data-i="t_drone"></h3>
-            <p data-i="p_drone"></p>
-            <div class="spec-line" data-i="d_drone"></div>
-          </div>
-        </article>
-
-        <article class="entry" data-cat="software">
-          <div class="entry-rail">
-            <span class="status-tag muted" data-i="st_util">Araç</span>
-            <span class="entry-period"><bdi>Windows</bdi></span>
-          </div>
-          <div class="entry-body">
-            <h3><bdi>AlwaysOn</bdi></h3>
-            <p data-i="p_always"></p>
-            <div class="entry-links">
-              <a href="https://github.com/yunusemreyl/AlwaysOn" target="_blank" rel="noopener">GitHub</a>
+          <div class="panel-mockup">
+            <div class="mockup-head">
+              <h4 id="mockupTitle">Etkileşimli Sistem Konsolu</h4>
+              <span class="badge badge-cyan">Live Simulation</span>
+            </div>
+            <div id="mockupContainer" class="mockup-body"></div>
+            <div class="spec-drawer">
+              <div id="wbSpecs" class="spec-grid"></div>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="focus" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i="secFocus">Çalışma Alanları ve Geliştirme Süreci</h2>
+        </div>
+      </div>
+      <div class="focus-grid">
+        <article class="focus-card">
+          <h3 data-i="f1t">Elektronik &amp; Güç Mimarisi</h3>
+          <p data-i="f1p"></p>
+        </article>
+        <article class="focus-card">
+          <h3 data-i="f2t">Çoklu Robotik &amp; İnsansız Araçlar</h3>
+          <p data-i="f2p"></p>
+        </article>
+        <article class="focus-card">
+          <h3 data-i="f3t">Linux Çekirdek &amp; Masaüstü Araçları</h3>
+          <p data-i="f3p"></p>
         </article>
       </div>
-    </section>
+      <div class="disclosure-note" data-i-html="aiNote"></div>
+    </div>
+  </section>
+</main>
 
-    <section id="focus" class="block">
-      <div class="block-head">
-        <h2 data-i="n_work">Çalışma alanları</h2>
-      </div>
+<footer id="contact" class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <strong data-i="footerLoc">Denizli / Burdur, Türkiye · Elektrik-Elektronik Mühendisliği</strong>
+      <p style="font-size:14px;color:var(--ink-2);margin-top:4px" data-i="footerDesc"></p>
+    </div>
+    <div class="foot-links">
+      <a href="mailto:ye.yilmaz@outlook.com">ye.yilmaz@outlook.com</a>
+      <a href="https://github.com/yunusemreyl" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/yunusemreyl" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://omenspace.github.io" target="_blank" rel="noopener">omenspace.github.io</a>
+    </div>
+  </div>
+</footer>
 
-      <dl class="matrix">
-        <div class="matrix-row">
-          <dt data-i="k1"></dt>
-          <dd data-i="v1"></dd>
-        </div>
-        <div class="matrix-row">
-          <dt data-i="k2"></dt>
-          <dd data-i="v2"></dd>
-        </div>
-        <div class="matrix-row">
-          <dt data-i="k3"></dt>
-          <dd data-i="v3"></dd>
-        </div>
-      </dl>
-
-      <div class="callout" data-i="note"></div>
-    </section>
-
-    <section id="contact" class="block">
-      <div class="block-head">
-        <h2 data-i="n_contact">İletişim</h2>
-      </div>
-      <p class="contact-lead" data-i="c_text"></p>
-      <div class="contact-bar">
-        <a href="mailto:ye.yilmaz@outlook.com" class="btn-primary">ye.yilmaz@outlook.com</a>
-        <a href="https://www.linkedin.com/in/yunusemreyl" target="_blank" rel="noopener" class="btn-ghost">LinkedIn</a>
-        <a href="https://github.com/yunusemreyl" target="_blank" rel="noopener" class="btn-ghost">GitHub</a>
-      </div>
-    </section>
-
-    <footer class="foot">
-      <span>Yunus Emre Yılmaz</span>
-      <span data-i="loc">Denizli / Burdur, Türkiye</span>
-    </footer>
-  </main>
-</div>
-
-<script src="assets/js/main.js"></script>
+<script type="module" src="assets/js/app.js"></script>
 </body>
 </html>
