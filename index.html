@@ -3,47 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yunus Emre Yılmaz — Donanım, Robotik &amp; 3D Mühendislik Portföyü</title>
-<meta name="description" content="Yunus Emre Yılmaz — Elektrik-Elektronik Mühendisliği öğrencisi. Etkileşimli proje mockupları ve 360° 3D donanım modelleri.">
-<meta name="theme-color" content="#080a0f">
+<title>Yunus Emre Yılmaz — Donanım, Robotik &amp; Linux</title>
+<meta name="description" content="Yunus Emre Yılmaz — Elektrik-Elektronik Mühendisliği öğrencisi. 6S güç dağıtımı, çoklu robotik ve OMEN Space Linux sistem yazılımları.">
 <link rel="icon" href="avatar.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<script>
-(function () {
-  var saved = localStorage.getItem('yey-theme') || localStorage.getItem('theme');
-  var theme = saved || 'dark';
-  document.documentElement.dataset.theme = theme;
-})();
-</script>
-<script type="importmap">
-{
-  "imports": {
-    "three": "./assets/vendor/three.module.min.js"
-  }
-}
-</script>
-<link rel="stylesheet" href="assets/css/portfolio.css">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 
-<a class="skip-link" href="#workbench" data-i="skip">İçeriğe geç</a>
+<div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main" data-i="skip">İçeriğe geç</a>
 
 <header class="site-header">
   <div class="wrap hdr-in">
-    <a class="brand" href="#top">
-      <img src="avatar.png" alt="Yunus Emre Yılmaz" width="34" height="34">
+    <a class="brand" href="index.html">
+      <img src="avatar.png" alt="Yunus Emre Yılmaz" width="36" height="36">
       <div class="brand-meta">
         <span class="brand-name">Yunus Emre Yılmaz</span>
         <span class="brand-tag" data-i="brandTag">EEM · Gömülü &amp; Linux</span>
       </div>
     </a>
 
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#workbench" data-i="navWorkshop">3D &amp; Mockup Atölyesi</a>
-      <a href="#focus" data-i="navFocus">Mühendislik Odağı</a>
-      <a href="#contact" data-i="navContact">İletişim</a>
+    <nav class="nav-links" aria-label="Ana menü">
+      <a href="index.html" class="active" data-i="navHome">Ana Sayfa</a>
+      <a href="projects.html" data-i="navProjects">Projeler</a>
+      <a href="atelier.html" data-i="navAtelier">Mockup Atölyesi</a>
       <a href="https://omenspace.github.io" target="_blank" rel="noopener">OMEN Space</a>
     </nav>
 
@@ -53,167 +39,125 @@
         <button type="button" class="lang-btn" data-lang="en">EN</button>
         <button type="button" class="lang-btn" data-lang="de">DE</button>
       </div>
-      <button type="button" id="themeBtn" class="icon-btn" aria-label="Toggle color theme">
-        <svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
-      </button>
-      <button type="button" id="menuBtn" class="icon-btn menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+      <button type="button" id="menuBtn" class="menu-btn" aria-label="Menüyü aç/kapat" aria-expanded="false">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </div>
-  <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
-    <a href="#workbench" data-i="navWorkshop">3D &amp; Mockup Atölyesi</a>
-    <a href="#focus" data-i="navFocus">Mühendislik Odağı</a>
-    <a href="#contact" data-i="navContact">İletişim</a>
+  <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobil menü">
+    <a href="index.html" class="active" data-i="navHome">Ana Sayfa</a>
+    <a href="projects.html" data-i="navProjects">Projeler</a>
+    <a href="atelier.html" data-i="navAtelier">Mockup Atölyesi</a>
     <a href="https://omenspace.github.io" target="_blank" rel="noopener">OMEN Space</a>
   </nav>
 </header>
 
-<main id="top">
+<main id="main">
   <section class="hero">
     <div class="wrap">
-      <div class="hero-card">
-        <div>
-          <span class="eyebrow"><i class="eyebrow-dot" aria-hidden="true"></i><span data-i="eyebrow">MAKÜ · Elektrik-Elektronik Mühendisliği · Denizli / Burdur</span></span>
-          <h1 data-i="heroTitle">Donanım mimarisi, gömülü robotik ve etkileşimli 3D sistem tasarımları.</h1>
+      <div class="hero-grid">
+        <div data-reveal data-delay="0">
+          <div class="kicker-line" data-i="kickerHome">MAKÜ · Elektrik-Elektronik Mühendisliği · Denizli / Burdur</div>
+          <h1 data-i="heroTitle">Donanım mimarisi, gömülü robotik ve Linux sistem yazılımları.</h1>
           <p class="hero-lead" data-i-html="bio1"></p>
           <p class="hero-sub" data-i-html="bio2"></p>
           <div class="hero-actions">
-            <a href="#workbench" class="btn btn-primary" data-i="ctaWorkshop">Atölyeyi İncele</a>
-            <a href="https://github.com/yunusemreyl" target="_blank" rel="noopener" class="btn">GitHub</a>
-            <a href="#contact" class="btn" data-i="ctaContact">İletişime Geç</a>
+            <a href="projects.html" class="btn btn-primary" data-i="ctaProjects">Projeleri İncele</a>
+            <a href="atelier.html" class="btn" data-i="ctaAtelier">Mockup Atölyesini Aç</a>
           </div>
         </div>
 
-        <div class="hero-metrics">
-          <div class="metric-box">
-            <span class="metric-k" data-i="m1k">Bitirme Projesi</span>
-            <span class="metric-v" data-i="m1v">RAAS Test Platformu</span>
-            <span class="metric-sub" data-i="m1s">50.000 ₺ MAKÜ Hibe · TEKNOFEST Yarı Final</span>
+        <div id="heroParallax" class="studio-card" data-reveal data-delay="120">
+          <div id="heroFrame" class="studio-frame" data-zoom-src="assets/img/automarine-usv.jpg" data-zoom-cap="Automarine — 6S İnsansız Deniz Aracı">
+            <img id="heroPreviewImg" src="assets/img/automarine-usv.jpg" alt="Automarine 6S İnsansız Deniz Aracı">
           </div>
-          <div class="metric-box">
-            <span class="metric-k" data-i="m2k">TEKNOFEST Ekibi</span>
-            <span class="metric-v" data-i="m2v">Automarine (USV)</span>
-            <span class="metric-sub" data-i="m2s">Elektronik Sorumlusu · PDB &amp; IP67</span>
+          <div class="studio-tabs" role="tablist" aria-label="Öne çıkan stüdyo görselleri">
+            <button type="button" class="studio-tab on" data-hero-id="automarine" data-src="assets/img/automarine-usv.jpg" data-cap="Automarine — 6S İnsansız Deniz Aracı">
+              <small>TEKNOFEST İDA</small>
+              <strong>Automarine 6S</strong>
+            </button>
+            <button type="button" class="studio-tab" data-hero-id="raas" data-src="assets/img/raas-real.jpg" data-cap="RAAS — TÜBİTAK 2209-A Çoklu Mobil Robot Platformu">
+              <small>TÜBİTAK 2209-A</small>
+              <strong>RAAS Platformu</strong>
+            </button>
+            <button type="button" class="studio-tab" data-hero-id="omenspace" data-src="assets/img/omenspace-perf.png" data-cap="OMEN Space v2.8.2 — Linux Donanım Kontrol Merkezi">
+              <small>Rust · GTK4 · DKMS</small>
+              <strong>OMEN Space</strong>
+            </button>
           </div>
-          <div class="metric-box">
-            <span class="metric-k" data-i="m3k">Açık Kaynak</span>
-            <span class="metric-v" data-i="m3v">OMEN Space v2.8.1</span>
-            <span class="metric-sub" data-i="m3s">Rust · C (DKMS) · GTK4 · 106 Model</span>
+          <div class="studio-foot">
+            <span id="heroCaption" class="mono">Automarine — 6S İnsansız Deniz Aracı</span>
+            <a id="heroAtelierLink" href="atelier.html?project=automarine" class="text-link" data-i="heroOpenAtelier">Atölyede incele →</a>
           </div>
-          <div class="metric-box">
-            <span class="metric-k" data-i="m4k">Donanım &amp; Yazılım</span>
-            <span class="metric-v" data-i="m4v">ESP32 · STM32 · Linux</span>
-            <span class="metric-sub" data-i="m4s">Gerçek Donanım Doğrulaması</span>
-          </div>
+        </div>
+      </div>
+
+      <div class="metrics-strip" data-reveal data-delay="160">
+        <div class="metric-cell">
+          <span class="metric-k" data-i="m1k">Bitirme Projesi</span>
+          <span class="metric-v" data-i="m1v">RAAS Test Platformu</span>
+          <span class="metric-s" data-i="m1s">TÜBİTAK 2209-A · 50.000 ₺ Destek</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-k" data-i="m2k">TEKNOFEST İDA</span>
+          <span class="metric-v" data-i="m2v">Automarine 6S</span>
+          <span class="metric-s" data-i="m2s">85×65 mm ENIG PDB · IP67 · 2×70A ESC</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-k" data-i="m3k">Açık Kaynak</span>
+          <span class="metric-v" data-i="m3v">OMEN Space v2.8.2</span>
+          <span class="metric-s" data-i="m3s">Rust · C DKMS · GTK4 · 107 Kart</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-k" data-i="m4k">Altyapı</span>
+          <span class="metric-v" data-i="m4v">Jetson · Pixhawk · Linux</span>
+          <span class="metric-s" data-i="m4s">Gerçek donanım üzerinde doğrulama</span>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="workbench" class="section">
+  <section class="section">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head" data-reveal>
         <div>
-          <h2 data-i="secWorkshop">360° 3D Tasarım ve Etkileşimli Proje Mockup Atölyesi</h2>
-          <p class="sec-sub" data-i="secWorkshopSub"></p>
+          <h2 data-i="secPreviewTitle">Öne Çıkan Sistemler</h2>
+          <p data-i="secPreviewSub">Donanım şeması, fiziksel prototip ve stüdyo 3D incelemesi birbirinden ayrı sayfalarda sadeleştirildi.</p>
         </div>
-        <div class="filter-row" role="tablist" aria-label="Project categories">
-          <button type="button" class="pill-btn on" role="tab" aria-selected="true" data-filter="all" data-i="fAll">Tümü (5)</button>
-          <button type="button" class="pill-btn" role="tab" aria-selected="false" data-filter="hardware" data-i="fHw">Robotik &amp; Elektronik</button>
-          <button type="button" class="pill-btn" role="tab" aria-selected="false" data-filter="software" data-i="fSw">Linux &amp; Yazılım</button>
-        </div>
+        <a href="projects.html" class="text-link" data-i="secAllProjects">Tüm projeleri gör →</a>
       </div>
 
-      <div id="projectTabs" class="project-tabs"></div>
-
-      <div class="pane-switcher">
-        <button type="button" class="pill-btn on" data-pane="3d" data-i="pane3d">360° 3D Tasarım</button>
-        <button type="button" class="pill-btn" data-pane="mockup" data-i="paneMockup">Etkileşimli Mockup</button>
-      </div>
-
-      <div class="workbench-shell">
-        <div class="wb-banner">
-          <div class="wb-title-wrap">
-            <h3 id="wbTitle">Automarine</h3>
-            <p id="wbDesc"></p>
-          </div>
-          <div id="wbBadges" class="wb-badges"></div>
-        </div>
-
-        <div id="wbGrid" class="wb-grid" data-mobile-pane="3d">
-          <div class="panel-3d">
-            <div id="viewerStage" class="viewport-stage" tabindex="0" aria-label="Interactive 360 degree 3D hardware viewer">
-              <div class="hud-overlay">
-                <div class="hud-top">
-                  <span class="sim-tag" data-i="simBadge">Mimari 3D Model &amp; Etkileşimli Simülasyon</span>
-                  <span class="orbit-hint" data-i="orbitHint">Sürükle: 360° · Tekerlek: Yakınlaş</span>
-                </div>
-                <div id="hotspotLayer" class="hotspot-layer"></div>
-                <div class="hotspot-card" aria-live="polite">
-                  <div>
-                    <strong id="hotspotTitle">1. Elektronik Bölmesi</strong>
-                    <p id="hotspotDesc"></p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="controls-3d">
-              <div class="explode-ctrl">
-                <label for="explodeRange"><span data-i="explodeLabel">Patlatılmış Görünüm</span> <span id="explodePct" class="mono">0%</span></label>
-                <input id="explodeRange" type="range" min="0" max="100" value="0">
-              </div>
-              <div class="btn-group-3d">
-                <button type="button" id="orbLeftBtn" class="ctrl-btn" aria-label="Orbit left">&larr;</button>
-                <button type="button" id="orbRightBtn" class="ctrl-btn" aria-label="Orbit right">&rarr;</button>
-                <button type="button" id="zoomInBtn" class="ctrl-btn" aria-label="Zoom in">+</button>
-                <button type="button" id="zoomOutBtn" class="ctrl-btn" aria-label="Zoom out">&minus;</button>
-                <button type="button" id="wireBtn" class="ctrl-btn" aria-pressed="false" data-i="wireBtn">Kafes (X-Ray)</button>
-                <button type="button" id="motionBtn" class="ctrl-btn on" aria-pressed="true" data-i="motionBtn">Canlı Hareket</button>
-                <button type="button" id="reset3dBtn" class="ctrl-btn" data-i="resetBtn">Sıfırla</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="panel-mockup">
-            <div class="mockup-head">
-              <h4 id="mockupTitle">Etkileşimli Sistem Konsolu</h4>
-              <span class="badge badge-cyan">Live Simulation</span>
-            </div>
-            <div id="mockupContainer" class="mockup-body"></div>
-            <div class="spec-drawer">
-              <div id="wbSpecs" class="spec-grid"></div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div id="homePreviewGrid" class="preview-grid"></div>
     </div>
   </section>
 
-  <section id="focus" class="section">
+  <section class="section" style="padding-top:12px;">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head" data-reveal>
         <div>
-          <h2 data-i="secFocus">Çalışma Alanları ve Geliştirme Süreci</h2>
+          <h2 data-i="secFocusTitle">Mühendislik Odağı &amp; Çalışma Şekli</h2>
         </div>
       </div>
+
       <div class="focus-grid">
-        <article class="focus-card">
-          <h3 data-i="f1t">Elektronik &amp; Güç Mimarisi</h3>
+        <article class="focus-card" data-reveal data-delay="0">
+          <span class="focus-num">01 · POWER &amp; PCB</span>
+          <h3 data-i="f1t">Elektronik &amp; Yüksek Akım Güç Dağıtımı</h3>
           <p data-i="f1p"></p>
         </article>
-        <article class="focus-card">
-          <h3 data-i="f2t">Çoklu Robotik &amp; İnsansız Araçlar</h3>
+        <article class="focus-card" data-reveal data-delay="90">
+          <span class="focus-num">02 · AUTONOMOUS SYSTEMS</span>
+          <h3 data-i="f2t">Çoklu Robotik &amp; İnsansız Deniz Araçları</h3>
           <p data-i="f2p"></p>
         </article>
-        <article class="focus-card">
-          <h3 data-i="f3t">Linux Çekirdek &amp; Masaüstü Araçları</h3>
+        <article class="focus-card" data-reveal data-delay="180">
+          <span class="focus-num">03 · LINUX &amp; KERNEL</span>
+          <h3 data-i="f3t">Linux Çekirdek Sürücüleri &amp; Rust Araçları</h3>
           <p data-i="f3p"></p>
         </article>
       </div>
-      <div class="disclosure-note" data-i-html="aiNote"></div>
+
+      <div class="workflow-note" data-reveal data-delay="120" data-i-html="workflowNote"></div>
     </div>
   </section>
 </main>
@@ -222,7 +166,7 @@
   <div class="wrap foot-grid">
     <div>
       <strong data-i="footerLoc">Denizli / Burdur, Türkiye · Elektrik-Elektronik Mühendisliği</strong>
-      <p style="font-size:14px;color:var(--ink-2);margin-top:4px" data-i="footerDesc"></p>
+      <p style="font-size:14px;color:var(--muted);margin:4px 0 0" data-i="footerDesc"></p>
     </div>
     <div class="foot-links">
       <a href="mailto:ye.yilmaz@outlook.com">ye.yilmaz@outlook.com</a>
@@ -233,6 +177,108 @@
   </div>
 </footer>
 
-<script type="module" src="assets/js/app.js"></script>
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Görsel önizleme">
+  <div class="lightbox-inner">
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-cap">
+      <span id="lightboxCap"></span>
+      <button type="button" id="lightboxClose" class="lightbox-close" data-i="closeBtn">Kapat (Esc)</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { FLAGSHIP_PROJECTS, I18N } from './assets/js/data.js';
+import { initSiteChrome } from './assets/js/site.js';
+
+let currentLang = 'tr';
+
+function setHeroShowcase(id, src, cap) {
+  const img = document.getElementById('heroPreviewImg');
+  const frame = document.getElementById('heroFrame');
+  const capEl = document.getElementById('heroCaption');
+  const link = document.getElementById('heroAtelierLink');
+  if (img && src) {
+    img.style.opacity = '0.25';
+    setTimeout(() => {
+      img.src = src;
+      img.alt = cap || '';
+      img.style.opacity = '1';
+    }, 140);
+  }
+  if (frame) {
+    frame.dataset.zoomSrc = src;
+    frame.dataset.zoomCap = cap;
+  }
+  if (capEl) capEl.textContent = cap;
+  if (link) link.href = `atelier.html?project=${encodeURIComponent(id)}`;
+}
+
+function renderPreviewCards(lang) {
+  const grid = document.getElementById('homePreviewGrid');
+  if (!grid) return;
+  const dict = I18N[lang] || I18N.tr;
+  const order = ['automarine', 'raas', 'omenspace'];
+  grid.innerHTML = order.map((key, idx) => {
+    const p = FLAGSHIP_PROJECTS[key];
+    const t = p[lang] || p.tr;
+    const cover = p.media[0].src;
+    return `
+      <article class="preview-card" data-reveal data-delay="${idx * 90}">
+        <a href="projects.html#${p.id}" class="preview-thumb">
+          <img src="${cover}" alt="${t.shortTitle}" loading="lazy">
+        </a>
+        <div class="preview-body">
+          <div class="badge-row">
+            <span class="badge ${p.badgeClass}">${t.status}</span>
+            <span class="badge">${t.meta}</span>
+          </div>
+          <h3>${t.shortTitle}</h3>
+          <p>${t.desc}</p>
+          <div class="preview-foot">
+            <a href="projects.html#${p.id}" class="text-link">${dict.ctaProjects} →</a>
+            <a href="atelier.html?project=${p.id}" class="mono" style="font-size:12px;color:var(--muted)">3D →</a>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('[data-reveal]').forEach((el) => {
+    el.classList.add('in');
+  });
+}
+
+const getLang = initSiteChrome((nextLang) => {
+  currentLang = nextLang;
+  renderPreviewCards(currentLang);
+});
+currentLang = getLang();
+renderPreviewCards(currentLang);
+
+document.querySelectorAll('.studio-tab').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.studio-tab').forEach((t) => t.classList.remove('on'));
+    tab.classList.add('on');
+    setHeroShowcase(tab.dataset.heroId, tab.dataset.src, tab.dataset.cap);
+  });
+});
+
+// Subtle desktop scroll parallax on hero showcase card
+const card = document.getElementById('heroParallax');
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (card && !reduce) {
+  let raf = false;
+  window.addEventListener('scroll', () => {
+    if (raf || window.innerWidth < 1024) return;
+    raf = true;
+    requestAnimationFrame(() => {
+      const y = Math.min(24, window.scrollY * 0.045);
+      card.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+      raf = false;
+    });
+  }, { passive: true });
+}
+</script>
 </body>
 </html>

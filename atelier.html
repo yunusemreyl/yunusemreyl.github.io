@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D &amp; Mockup Atölyesi — Yunus Emre Yılmaz</title>
+<meta name="description" content="Automarine 6S İDA (+ çıkarılabilir 6S PDB PCB), RAAS Robotik Platformu ve OMEN Space için 360° etkileşimli 3D donanım atölyesi.">
+<link rel="icon" href="avatar.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./assets/vendor/three.module.min.js"
+  }
+}
+</script>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main" data-i="skip">İçeriğe geç</a>
+
+<header class="site-header">
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html">
+      <img src="avatar.png" alt="Yunus Emre Yılmaz" width="36" height="36">
+      <div class="brand-meta">
+        <span class="brand-name">Yunus Emre Yılmaz</span>
+        <span class="brand-tag" data-i="brandTag">EEM · Gömülü &amp; Linux</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="Ana menü">
+      <a href="index.html" data-i="navHome">Ana Sayfa</a>
+      <a href="projects.html" data-i="navProjects">Projeler</a>
+      <a href="atelier.html" class="active" data-i="navAtelier">Mockup Atölyesi</a>
+      <a href="https://omenspace.github.io" target="_blank" rel="noopener">OMEN Space</a>
+    </nav>
+
+    <div class="hdr-tools">
+      <div class="lang-group" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn on" data-lang="tr">TR</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="de">DE</button>
+      </div>
+      <button type="button" id="menuBtn" class="menu-btn" aria-label="Menüyü aç/kapat" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobil menü">
+    <a href="index.html" data-i="navHome">Ana Sayfa</a>
+    <a href="projects.html" data-i="navProjects">Projeler</a>
+    <a href="atelier.html" class="active" data-i="navAtelier">Mockup Atölyesi</a>
+    <a href="https://omenspace.github.io" target="_blank" rel="noopener">OMEN Space</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="atelier-bar">
+    <div class="wrap">
+      <div class="kicker-line" data-i="atKicker">Ayrı Stüdyo Sayfası · Three.js PBR</div>
+      <h1 style="font-size:clamp(1.85rem,3vw,2.6rem);margin-bottom:8px;" data-i="atTitle">3D Donanım &amp; Etkileşimli Mockup Atölyesi</h1>
+      <p style="margin:0;color:var(--muted);max-width:66ch;" data-i="atSub"></p>
+
+      <div id="projectPills" class="project-pills" role="tablist" aria-label="3D modeller"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="atelier-grid">
+        <div class="stage-panel">
+          <div id="viewerStage" class="viewport-stage" tabindex="0" aria-label="360° Etkileşimli 3D donanım sahnesi">
+            <div class="hud-top">
+              <span class="hud-chip" id="stageProjectTag">Automarine · 6S İDA</span>
+              <span class="hud-chip" data-i="hudHint">Sürükle: 360° · Tekerlek: Yakınlaş · Ok Tuşları</span>
+            </div>
+            <div id="pcbQuickWrap" class="pcb-quick-wrap">
+              <button type="button" id="extractPcbBtn" class="pcb-extract-btn" aria-pressed="false" data-i="extractPcbOn">6S PDB İçeride — Yakınlaşıp Çıkar</button>
+            </div>
+            <div id="hotspotLayer" class="hotspot-layer"></div>
+            <div class="hotspot-card" aria-live="polite">
+              <strong id="hotspotTitle">1. Elektronik Bölmesi</strong>
+              <p id="hotspotDesc"></p>
+            </div>
+          </div>
+
+          <div class="controls-3d">
+            <div class="explode-ctrl">
+              <label for="explodeRange"><span data-i="explodeLabel">Patlatma</span> <span id="explodePct" class="mono">0%</span></label>
+              <input id="explodeRange" type="range" min="0" max="100" value="0">
+            </div>
+            <div class="btn-group-3d">
+              <button type="button" id="orbLeftBtn" class="ctrl-btn" aria-label="Sola döndür">&larr;</button>
+              <button type="button" id="orbRightBtn" class="ctrl-btn" aria-label="Sağa döndür">&rarr;</button>
+              <button type="button" id="zoomInBtn" class="ctrl-btn" aria-label="Yakınlaştır">+</button>
+              <button type="button" id="zoomOutBtn" class="ctrl-btn" aria-label="Uzaklaştır">&minus;</button>
+              <button type="button" id="wireBtn" class="ctrl-btn" aria-pressed="false" data-i="wireBtn">Kafes</button>
+              <button type="button" id="motionBtn" class="ctrl-btn on" aria-pressed="true" data-i="motionBtn">Canlı Hareket</button>
+              <button type="button" id="reset3dBtn" class="ctrl-btn" data-i="resetBtn">Sıfırla</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="bench-panel">
+          <div class="bench-head">
+            <h3 id="benchTitle">Automarine (6S İDA)</h3>
+            <span id="benchBadge" class="badge badge-teal">Aktif</span>
+          </div>
+
+          <div class="bench-tabs" role="tablist">
+            <button type="button" class="bench-tab on" data-bench-tab="sim" data-i="tabSim">Canlı Kontrol &amp; Simülasyon</button>
+            <button type="button" class="bench-tab" data-bench-tab="gallery" data-i="tabGallery">Stüdyo Render &amp; Şema</button>
+          </div>
+
+          <p id="benchDesc" class="bench-desc"></p>
+
+          <div id="simPane"></div>
+          <div id="galleryPane" class="studio-gallery" style="display:none;"></div>
+
+          <div class="bench-specs">
+            <div id="benchSpecs" class="spec-grid" style="margin-bottom:0;"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <strong data-i="footerLoc">Denizli / Burdur, Türkiye · Elektrik-Elektronik Mühendisliği</strong>
+      <p style="font-size:14px;color:var(--muted);margin:4px 0 0" data-i="footerDesc"></p>
+    </div>
+    <div class="foot-links">
+      <a href="mailto:ye.yilmaz@outlook.com">ye.yilmaz@outlook.com</a>
+      <a href="https://github.com/yunusemreyl" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/yunusemreyl" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://omenspace.github.io" target="_blank" rel="noopener">omenspace.github.io</a>
+    </div>
+  </div>
+</footer>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Görsel önizleme">
+  <div class="lightbox-inner">
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-cap">
+      <span id="lightboxCap"></span>
+      <button type="button" id="lightboxClose" class="lightbox-close" data-i="closeBtn">Kapat (Esc)</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="assets/js/atelier.js"></script>
+</body>
+</html>

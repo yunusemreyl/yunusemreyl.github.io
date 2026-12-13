@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projeler — Yunus Emre Yılmaz</title>
+<meta name="description" content="Automarine 6S İDA, RAAS TÜBİTAK 2209-A, OMEN Space v2.8.2, hp-wmi-extended ve diğer açık kaynak projeler.">
+<link rel="icon" href="avatar.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main" data-i="skip">İçeriğe geç</a>
+
+<header class="site-header">
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html">
+      <img src="avatar.png" alt="Yunus Emre Yılmaz" width="36" height="36">
+      <div class="brand-meta">
+        <span class="brand-name">Yunus Emre Yılmaz</span>
+        <span class="brand-tag" data-i="brandTag">EEM · Gömülü &amp; Linux</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="Ana menü">
+      <a href="index.html" data-i="navHome">Ana Sayfa</a>
+      <a href="projects.html" class="active" data-i="navProjects">Projeler</a>
+      <a href="atelier.html" data-i="navAtelier">Mockup Atölyesi</a>
+      <a href="https://omenspace.github.io" target="_blank" rel="noopener">OMEN Space</a>
+    </nav>
+
+    <div class="hdr-tools">
+      <div class="lang-group" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn on" data-lang="tr">TR</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="de">DE</button>
+      </div>
+      <button type="button" id="menuBtn" class="menu-btn" aria-label="Menüyü aç/kapat" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobil menü">
+    <a href="index.html" data-i="navHome">Ana Sayfa</a>
+    <a href="projects.html" class="active" data-i="navProjects">Projeler</a>
+    <a href="atelier.html" data-i="navAtelier">Mockup Atölyesi</a>
+    <a href="https://omenspace.github.io" target="_blank" rel="noopener">OMEN Space</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="page-banner">
+    <div class="wrap banner-flex">
+      <div>
+        <div class="kicker-line" data-i="projKicker">Proje Arşivi &amp; Teknik Döküm</div>
+        <h1 style="font-size:clamp(1.9rem,3.1vw,2.75rem);margin-bottom:10px;" data-i="projTitle">Seçilmiş mühendislik projeleri ve donanım mimarileri.</h1>
+        <p style="margin:0;color:var(--muted);max-width:62ch;" data-i="projSub"></p>
+      </div>
+      <div class="filter-row" role="tablist" aria-label="Proje kategorileri">
+        <button type="button" class="pill-btn on" role="tab" aria-selected="true" data-filter="all" data-i="fAll">Tümü</button>
+        <button type="button" class="pill-btn" role="tab" aria-selected="false" data-filter="hardware" data-i="fHw">Robotik &amp; Donanım</button>
+        <button type="button" class="pill-btn" role="tab" aria-selected="false" data-filter="software" data-i="fSw">Linux &amp; Yazılım</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div id="flagshipStack" class="flagship-stack"></div>
+
+      <div class="archive-head" data-reveal>
+        <h2 data-i="archiveTitle">Diğer Projeler &amp; Bağımsız Çekirdek Modülleri</h2>
+        <p data-i="archiveSub"></p>
+      </div>
+
+      <div id="archiveList" class="archive-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <strong data-i="footerLoc">Denizli / Burdur, Türkiye · Elektrik-Elektronik Mühendisliği</strong>
+      <p style="font-size:14px;color:var(--muted);margin:4px 0 0" data-i="footerDesc"></p>
+    </div>
+    <div class="foot-links">
+      <a href="mailto:ye.yilmaz@outlook.com">ye.yilmaz@outlook.com</a>
+      <a href="https://github.com/yunusemreyl" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/yunusemreyl" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://omenspace.github.io" target="_blank" rel="noopener">omenspace.github.io</a>
+    </div>
+  </div>
+</footer>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Görsel önizleme">
+  <div class="lightbox-inner">
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-cap">
+      <span id="lightboxCap"></span>
+      <button type="button" id="lightboxClose" class="lightbox-close" data-i="closeBtn">Kapat (Esc)</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="assets/js/projects.js"></script>
+</body>
+</html>
