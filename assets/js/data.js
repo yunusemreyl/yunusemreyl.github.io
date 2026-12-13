@@ -5,22 +5,22 @@ export const HOME_INDEX = [
     badgeClass: 'badge-amber',
     atelierUrl: 'atelier.html?project=raas',
     tr: {
-      status: 'Bitirme · 50.000 ₺ Destek',
+      status: 'Bitirme · 50.000 TL Destek',
       tag: 'TÜBİTAK 2209-A · 3 Mobil Robot',
       title: 'ArUco Görsel Konumlama Destekli, Çoklu Mobil Robot Kapsama ve Görev Paylaşımı Test Platformu Prototipi',
-      summary: 'Üniversitemizde 50.000 ₺ destekle yaptığımız bitirme projesi. Tepe kameralı ve askılı QR hedefli alanda 3 küçük robot aynı anda düz gidip QR’a 10 cm kala anlaşarak sağa ve tekrar sağa dönüyor.'
+      summary: "Üniversitede 50.000 TL destek aldığımız bitirme projesi. Tepe kameralı ve askılı QR hedefli alanda 3 robot yan yana düz ilerleyip QR'a 10 cm kala haberleşerek aynı anda iki kez 90° sağa dönüyor."
     },
     en: {
-      status: 'Thesis · 50,000 TRY Support',
+      status: 'Thesis · 50,000 TL Grant',
       tag: 'TÜBİTAK 2209-A · 3 Rovers',
       title: 'ArUco Vision-Assisted Multi-Mobile Robot Coverage and Task Allocation Test Platform Prototype',
-      summary: 'Senior project supported with a 50,000 TRY grant. Three small wheeled rovers drive straight side-by-side under overhead QR targets, agree at 10 cm distance, and turn right twice together.'
+      summary: 'Graduation project backed by a 50,000 TL grant. Three rovers drive straight side-by-side under an overhead camera and hanging QR boards, reach consensus at 10 cm, and execute two 90° right turns together.'
     },
     de: {
-      status: 'Abschlussarbeit · 50.000 TRY',
+      status: 'Abschlussarbeit · 50.000 TL',
       tag: 'TÜBİTAK 2209-A · 3 Rover',
       title: 'ArUco-gestützter Prototyp einer Testplattform für Multi-Roboter-Abdeckung und Aufgabenverteilung',
-      summary: 'Mit 50.000 TRY gefördertes Abschlussprojekt: Drei Rover fahren nebeneinander bis 10 cm vor die QR-Tafeln, stimmen sich ab und biegen zweimal gleichzeitig rechts ab.'
+      summary: 'Mit 50.000 TL gefördertes Abschlussprojekt: Drei Rover fahren nebeneinander bis 10 cm vor die QR-Tafeln, stimmen sich ab und biegen zweimal gleichzeitig um 90° nach rechts ab.'
     }
   },
   {
@@ -32,19 +32,19 @@ export const HOME_INDEX = [
       status: 'Aktif · TEKNOFEST İDA',
       tag: 'Bölümler Arası · 6S PDB PCB',
       title: 'Automarine — Bölümler Arası TEKNOFEST İnsansız Deniz Aracı Projesi',
-      summary: 'Farklı bölümlerden arkadaşlarla birlikte TEKNOFEST İDA yarışması için yürüttüğümüz proje. Aracın içindeki 6S güç dağıtım kartı (85×65 mm), çift itici bağlantısı ve su geçirmez kutu elektriğiyle ilgileniyorum.'
+      summary: 'Bölümler arası katıldığımız TEKNOFEST İDA yarışmasında araç elektroniğini üstleniyorum. 85×65 mm 6S güç dağıtım kartı, çift DEGZ Mitras + 70 A ESC ve IP67 su geçirmez kutu tesisatını hazırladık.'
     },
     en: {
       status: 'Active · TEKNOFEST USV',
       tag: 'Inter-Departmental · 6S PDB',
       title: 'Automarine — Inter-Departmental TEKNOFEST Unmanned Surface Vehicle',
-      summary: 'Joint inter-departmental student project for the TEKNOFEST USV competition. I handle the 6S power distribution PCB (85×65 mm), dual thrusters, and waterproof electronics box.'
+      summary: 'Inter-departmental TEKNOFEST USV entry where I lead vehicle electronics: an 85×65 mm 6S power distribution PCB, dual DEGZ Mitras + 70 A ESCs, and an IP67 waterproof enclosure.'
     },
     de: {
       status: 'Aktiv · TEKNOFEST USV',
       tag: 'Fakultätsübergreifend · 6S PDB',
       title: 'Automarine — Fakultätsübergreifendes TEKNOFEST-USV-Projekt',
-      summary: 'Gemeinsames Studierendenprojekt für den TEKNOFEST-USV-Wettbewerb mit selbst entwickelter 85×65-mm-6S-Stromverteilerplatine und zwei Strahlrudern.'
+      summary: 'Fakultätsübergreifendes TEKNOFEST-USV-Teamprojekt mit eigener 85×65-mm-6S-Stromverteilerplatine, zwei DEGZ-Mitras-Antrieben mit 70-A-ESC und IP67-Gehäuse.'
     }
   },
   {
@@ -56,13 +56,13 @@ export const HOME_INDEX = [
       status: 'Açık Kaynak · v2.8.2',
       tag: 'Rust · GTK4 · C DKMS',
       title: 'OMEN Space — HP Dizüstü Bilgisayarlar İçin Linux Kontrol Uygulaması',
-      summary: 'HP OMEN ve Victus laptoplarda fan devri, performans modu ve klavye RGB ayarlarını yöneten açık kaynak araç. Artık omenspace GitHub organizasyonu altında diğer geliştiricilerle birlikte sürdürüyoruz.'
+      summary: 'HP OMEN ve Victus modellerinde fan devri, performans profili ve klavye RGB ayarlarını yöneten açık kaynaklı Linux aracı. Geliştirme süreci omenspace organizasyonu altında sürüyor.'
     },
     en: {
       status: 'Open Source · v2.8.2',
       tag: 'Rust · GTK4 · C DKMS',
       title: 'OMEN Space — Linux Hardware Control Utility for HP Laptops',
-      summary: 'Open-source Linux fan, performance profile, and keyboard RGB control app for HP OMEN and Victus laptops, now maintained together under the omenspace GitHub organization.'
+      summary: 'Open-source Linux fan curve, power profile, and keyboard RGB control app for HP OMEN and Victus laptops, maintained collaboratively under the omenspace GitHub organization.'
     },
     de: {
       status: 'Open Source · v2.8.2',
@@ -77,22 +77,22 @@ export const HOME_INDEX = [
     badgeClass: 'badge-amber',
     atelierUrl: null,
     tr: {
-      status: 'Durduruldu · TÜBİTAK Şartlı Kabul',
-      tag: 'ESP32 · Mikro-Drone',
-      title: 'ESP32 Tabanlı Mikro-Drone Çalışması',
-      summary: 'ESP32 kullanarak küçük bir otonom drone denemesi yaptık. TÜBİTAK’tan şartlı kabul aldık ancak teknik şartlardan dolayı o aşamada projeyi bıraktık.'
+      status: 'Sonlandırıldı · TÜBİTAK Şartlı Kabul',
+      tag: 'ESP32 · Mikro Quadcopter',
+      title: 'ESP32 Tabanlı Mikro Quadcopter Çalışması',
+      summary: "ESP32 tabanlı mikro quadcopter çalışması. TÜBİTAK'tan şartlı kabul aldık ancak teknik şartlar nedeniyle projeyi o aşamada sonlandırdık."
     },
     en: {
       status: 'Concluded · TÜBİTAK Conditional',
-      tag: 'ESP32 · Micro-Drone',
-      title: 'ESP32 Micro-Drone Prototype',
-      summary: 'Small ESP32 quadcopter experiment that received conditional acceptance from TÜBİTAK, then concluded at that stage due to technical constraints.'
+      tag: 'ESP32 · Micro Quadcopter',
+      title: 'ESP32 Micro Quadcopter Study',
+      summary: 'ESP32-based micro quadcopter study. We received conditional acceptance from TÜBİTAK, then concluded the project at that stage due to technical constraints.'
     },
     de: {
       status: 'Beendet · TÜBİTAK Bedingt',
-      tag: 'ESP32 · Mikrodrohne',
-      title: 'ESP32-Mikrodrohnen-Versuch',
-      summary: 'Kleiner ESP32-Quadcopter mit bedingter TÜBİTAK-Zusage, der aus technischen Rahmenbedingungen danach beendet wurde.'
+      tag: 'ESP32 · Mikro-Quadcopter',
+      title: 'ESP32-Mikro-Quadcopter-Studie',
+      summary: 'ESP32-basierter Mikro-Quadcopter mit bedingter TÜBİTAK-Zusage, aus technischen Gründen in dieser Phase beendet.'
     }
   }
 ];
@@ -112,44 +112,44 @@ export const FLAGSHIP_PROJECTS = {
     tr: {
       title: 'ArUco Görsel Konumlama Destekli, Çoklu Mobil Robot Kapsama ve Görev Paylaşımı Test Platformu Prototipi',
       shortTitle: 'RAAS · ArUco Platformu',
-      status: 'Bitirme · 50.000 ₺ Destek',
+      status: 'Bitirme · 50.000 TL Destek',
       meta: 'TÜBİTAK 2209-A · 3 Mobil Robot',
-      desc: 'Üniversitede bitirme projesi olarak yaptığımız ve bunun için 50.000 ₺ destek aldığımız çoklu robot test düzeneği. 2020 alüminyum profilden kurduğumuz çerçevenin tepesinde bir kamera ve 4 adet askılı QR panel yer alıyor. Zemin üzerinde yan yana düz ilerleyen 3 küçük robot QR panellere 10 cm mesafe kala duruyor, aralarında haberleşerek aynı anda sağa 90° ve tekrar sağa 90° dönerek geri şeride geçiyor.',
+      desc: "Bitirme projesi kapsamında kurduğumuz ve 50.000 TL destek aldığımız çoklu robot test düzeneği. 2020 alüminyum profilden oluşan çerçevenin tepesinde bir kamera ve 4 adet askılı QR panel bulunuyor. Zemin üzerinde yan yana düz ilerleyen 3 robot QR panellere 10 cm kala duruyor; kendi aralarında haberleşerek aynı anda iki kez 90° sağa dönüp geri şeride geçiyor.",
       specs: [
-        ['Destek', '50.000 ₺ Üniversite / TÜBİTAK 2209-A'],
+        ['Destek', '50.000 TL Üniversite / TÜBİTAK 2209-A'],
         ['Konumlama', 'Tepe Kamerası · 4× Askılı QR / ArUco'],
         ['Robot Sayısı', '3× Yan Yana Tekerlekli Mini Rover'],
         ['Hareket Kuralı', 'Düz Git → QR 10 cm Anlaş → 2× Sağa 90°']
       ],
-      benchDesc: '3 robot yan yana düz bir şekilde QR panellere doğru ilerliyor. Sağ üstteki bilgi kutusunda QR’a 10 cm kaldığında aralarında nasıl anlaştıklarını görebilir, ardından 3 robotun aynı anda sağa ve tekrar sağa dönüşünü izleyebilirsiniz.'
+      benchDesc: "Üç robot yan yana düz bir hat üzerinde QR panellere ilerliyor. QR'a 10 cm kala sağ üstteki bilgi panelinde aralarındaki anlaşmayı görebilir, ardından tüm robotların aynı anda iki kez 90° sağa dönüşünü izleyebilirsiniz."
     },
     en: {
       title: 'ArUco Vision-Assisted Multi-Mobile Robot Coverage and Task Allocation Test Platform Prototype',
       shortTitle: 'RAAS · ArUco Arena',
-      status: 'Thesis · 50,000 TRY Support',
+      status: 'Thesis · 50,000 TL Grant',
       meta: 'TÜBİTAK 2209-A · 3 Mobile Robots',
-      desc: 'Multi-robot test setup built for my graduation project with a 50,000 TRY grant. Under an aluminum gantry with an overhead camera and 4 hanging QR boards, three small rovers drive straight side-by-side until 10 cm from the QR boards, agree over inter-robot comms, and simultaneously execute two 90° right turns.',
+      desc: 'Multi-robot test platform built for my graduation project with a 50,000 TL grant. Under a 2020 aluminum gantry with an overhead camera and 4 suspended QR boards, three rovers drive straight side-by-side until 10 cm from the QR boards, exchange consensus messages, and simultaneously execute two 90° right turns.',
       specs: [
-        ['Funding', '50,000 TRY University / TÜBİTAK 2209-A'],
+        ['Funding', '50,000 TL University / TÜBİTAK 2209-A'],
         ['Localization', 'Overhead Camera · 4× Suspended QR Boards'],
         ['Fleet', '3× Side-by-Side Differential Rovers'],
         ['Maneuver', 'Straight → Agree at 10 cm → 2× Right 90°']
       ],
-      benchDesc: 'Watch all 3 rovers drive straight side-by-side toward the QR wall, check the top-right consensus panel when distance reaches 10 cm, and observe all 3 turning right twice simultaneously.'
+      benchDesc: 'Watch all 3 rovers drive straight side-by-side toward the suspended QR boards, inspect the top-right consensus HUD at 10 cm, and observe all 3 executing two 90° right turns together.'
     },
     de: {
       title: 'ArUco-gestützter Prototyp einer Testplattform für Multi-Roboter-Abdeckung und Aufgabenverteilung',
       shortTitle: 'RAAS · ArUco-Plattform',
-      status: 'Abschlussarbeit · 50.000 TRY',
+      status: 'Abschlussarbeit · 50.000 TL',
       meta: 'TÜBİTAK 2209-A · 3 Mobile Roboter',
-      desc: 'Mit 50.000 TRY unterstütztes Abschlussprojekt: Unter einem Alu-Portal mit Deckenkamera und 4 QR-Tafeln fahren drei kleine Rover nebeneinander geradeaus bis 10 cm vor die QR-Tafeln, verständigen sich und biegen gemeinsam zweimal um 90° nach rechts ab.',
+      desc: 'Mit 50.000 TL gefördertes Abschlussprojekt: Unter einem 2020er-Alu-Portal mit Deckenkamera und 4 hängenden QR-Tafeln fahren drei Rover nebeneinander geradeaus bis 10 cm vor die QR-Tafeln, verständigen sich und biegen gemeinsam zweimal um 90° nach rechts ab.',
       specs: [
-        ['Förderung', '50.000 TRY Universität / TÜBİTAK 2209-A'],
+        ['Förderung', '50.000 TL Universität / TÜBİTAK 2209-A'],
         ['Ortung', 'Deckenkamera · 4× QR-Referenztafeln'],
         ['Roboter', '3× Nebeneinander fahrende Mini-Rover'],
         ['Ablauf', 'Geradeaus → 10 cm Abgleich → 2× Rechts 90°']
       ],
-      benchDesc: 'Alle 3 Rover fahren nebeneinander geradeaus bis 10 cm vor die QR-Wand, stimmen sich im Fenster oben rechts ab und führen beide Rechtskurven gleichzeitig aus.'
+      benchDesc: 'Alle 3 Rover fahren nebeneinander geradeaus bis 10 cm vor die QR-Wand, stimmen sich im Fenster oben rechts ab und führen beide 90°-Rechtskurven gleichzeitig aus.'
     }
   },
   automarine: {
@@ -170,42 +170,42 @@ export const FLAGSHIP_PROJECTS = {
       shortTitle: 'Automarine (6S İDA)',
       status: 'Aktif · TEKNOFEST İDA',
       meta: 'Bölümler Arası · 6S PDB PCB',
-      desc: 'Farklı bölümlerden arkadaşlarla birlikte katıldığımız TEKNOFEST İnsansız Deniz Aracı (İDA) yarışması için yürüttüğümüz proje. Ben elektrik-elektronik tarafıyla ilgileniyorum: 85×65 mm boyutunda 6S güç dağıtım kartı (XT90-M, 50A sigorta, LM5069 hot-swap, INA226 ölçüm, LM76005 12V/5A Jetson Orin Nano beslemesi, Pixhawk 6C ve optokuplör PWM izolasyonu) ile çift DEGZ Mitras + 70A ESC bağlantılarını hazırladık.',
+      desc: 'Bölümler arası katıldığımız TEKNOFEST İnsansız Deniz Aracı (İDA) yarışması için geliştirdiğimiz araç. Elektronik tarafta 85×65 mm boyutunda 6S güç dağıtım kartı (XT90-M, 50 A sigorta, LM5069 hot-swap, INA226 ölçüm, LM76005 12 V / 5 A Jetson Orin Nano beslemesi, Pixhawk 6C ve 6N137 optokuplör PWM izolasyonu) tasarladık; çift DEGZ Mitras itici ile 70 A ESC bağlantılarını IP67 su geçirmez kutu içinde topladık.',
       specs: [
         ['Proje Türü', 'Bölümler Arası TEKNOFEST İDA Yarışması'],
-        ['Batarya & Koruma', '6S LiPo 25.2V · XT90-M · 50A MIDI · LM5069'],
-        ['İtici & Sürücü', '2× DEGZ Mitras + 70A ESC · 6N137 Opto PWM'],
-        ['Özel Kart', '85×65 mm 6S PDB · Jetson Orin Nano & Pixhawk 6C']
+        ['Batarya & Koruma', '6S LiPo 25,2 V · XT90-M · 50 A MIDI · LM5069'],
+        ['İtici & Sürücü', '2× DEGZ Mitras + 70 A ESC · 6N137 Opto PWM'],
+        ['Özel Kart', '85×65 mm 6S PDB · IP67 Kutu · Jetson & Pixhawk 6C']
       ],
-      benchDesc: 'Sol ve sağ itici hızlarını değiştirebilir, “6S PDB’yi İçinden Çıkar” düğmesine basarak (veya yakına zoom yaparak) su geçirmez kutunun içindeki 6S güç kartını dışarı çıkarabilirsiniz.'
+      benchDesc: "Sol ve sağ itici hızlarını değiştirebilir, “6S PDB'yi İçinden Çıkar” düğmesine basarak veya modele yakınlaşarak IP67 su geçirmez kutu içindeki 85×65 mm 6S güç kartını gövdeden çıkarabilirsiniz."
     },
     en: {
       title: 'Automarine — Inter-Departmental TEKNOFEST Unmanned Surface Vehicle',
       shortTitle: 'Automarine (6S USV)',
       status: 'Active · TEKNOFEST USV',
       meta: 'Inter-Departmental · 6S PDB',
-      desc: 'Inter-departmental student project built for the TEKNOFEST Unmanned Surface Vehicle (USV) competition. On the electronics side, we designed an 85×65 mm 6S power distribution board (XT90-M, 50A fuse, LM5069, INA226 sensing, LM76005 12V/5A Jetson Orin Nano rail, Pixhawk 6C & 6N137 opto PWM isolation) and wired dual DEGZ Mitras thrusters inside a sealed enclosure.',
+      desc: 'Inter-departmental student project built for the TEKNOFEST Unmanned Surface Vehicle (USV) competition. On the electronics side, we designed an 85×65 mm 6S power distribution PCB (XT90-M, 50 A fuse, LM5069 hot-swap, INA226 sensing, LM76005 12 V / 5 A Jetson Orin Nano rail, Pixhawk 6C & 6N137 opto PWM isolation) and integrated dual DEGZ Mitras thrusters with 70 A ESCs inside an IP67 waterproof box.',
       specs: [
         ['Competition', 'Inter-Departmental TEKNOFEST USV Team'],
-        ['Power & Safety', '6S LiPo 25.2V · XT90-M · 50A MIDI · LM5069'],
-        ['Propulsion', '2× DEGZ Mitras + 70A ESC · 6N137 Opto PWM'],
-        ['Custom PCB', '85×65 mm 6S PDB · Jetson Orin Nano & Pixhawk 6C']
+        ['Power & Safety', '6S LiPo 25.2 V · XT90-M · 50 A MIDI · LM5069'],
+        ['Propulsion', '2× DEGZ Mitras + 70 A ESC · 6N137 Opto PWM'],
+        ['Custom PCB', '85×65 mm 6S PDB · IP67 Box · Jetson & Pixhawk 6C']
       ],
-      benchDesc: 'Test port/starboard thruster speeds or zoom in / click "Extract 6S PDB" to slide our 85×65 mm power board out from inside the waterproof enclosure.'
+      benchDesc: 'Adjust port and starboard thruster speeds, or zoom in / click "Extract 6S PDB" to slide the 85×65 mm 6S power board out of the IP67 waterproof enclosure.'
     },
     de: {
       title: 'Automarine — Fakultätsübergreifendes TEKNOFEST-USV-Projekt',
       shortTitle: 'Automarine (6S USV)',
       status: 'Aktiv · TEKNOFEST USV',
       meta: 'Fakultätsübergreifend · 6S PDB',
-      desc: 'Fakultätsübergreifendes Studierendenprojekt für den TEKNOFEST-USV-Wettbewerb: Entwicklung der 85×65 mm 6S-Stromverteilerplatine (XT90-M, 50A-Sicherung, LM5069, INA226, LM76005 12V/5A für Jetson Orin Nano, Pixhawk 6C & 6N137 Optokoppler) und zwei DEGZ-Mitras-Antriebe.',
+      desc: 'Fakultätsübergreifendes Studierendenprojekt für den TEKNOFEST-USV-Wettbewerb: Entwicklung der 85×65 mm 6S-Stromverteilerplatine (XT90-M, 50-A-Sicherung, LM5069, INA226, LM76005 12 V / 5 A für Jetson Orin Nano, Pixhawk 6C & 6N137 Optokoppler) sowie zwei DEGZ-Mitras-Antriebe mit 70-A-ESCs in einer IP67-Box.',
       specs: [
         ['Wettbewerb', 'Fakultätsübergreifendes TEKNOFEST-USV-Team'],
-        ['Versorgung', '6S LiPo 25,2V · XT90-M · 50A MIDI · LM5069'],
-        ['Antrieb', '2× DEGZ Mitras + 70A ESC · 6N137 Opto-PWM'],
-        ['Platine', '85×65 mm 6S PDB · Jetson Orin Nano & Pixhawk 6C']
+        ['Versorgung', '6S LiPo 25,2 V · XT90-M · 50 A MIDI · LM5069'],
+        ['Antrieb', '2× DEGZ Mitras + 70 A ESC · 6N137 Opto-PWM'],
+        ['Platine', '85×65 mm 6S PDB · IP67-Box · Jetson & Pixhawk 6C']
       ],
-      benchDesc: 'Steuern Sie beide Antriebe oder fahren Sie beim Heranzoomen die 6S-Platine aus dem wasserdichten Gehäuse heraus.'
+      benchDesc: 'Steuern Sie beide Antriebe oder fahren Sie beim Heranzoomen die 85×65 mm 6S-Platine aus dem IP67-Gehäuse heraus.'
     }
   },
   omenspace: {
@@ -226,35 +226,35 @@ export const FLAGSHIP_PROJECTS = {
       shortTitle: 'OMEN Space v2.8.2',
       status: 'Açık Kaynak · omenspace',
       meta: 'Rust · GTK4 · C DKMS · 107 Kart',
-      desc: 'HP OMEN, Victus ve Transcend laptoplarda Linux altında fan kontrolü, performans profili ve klavye RGB aydınlatması çalıştırmak için yazmaya başladığım açık kaynak proje. Arka planda küçük bir Rust servisi, GTK4 arayüz ve C çekirdek modülleri kullanıyor; şu an omenspace organizasyonu altında devam ediyor.',
+      desc: "HP OMEN, Victus ve Transcend dizüstü bilgisayarlarda Linux altında fan devri, performans profili ve klavye RGB aydınlatmasını yönetmek için geliştirdiğim açık kaynaklı uygulama. Arka planda küçük bir Rust D-Bus servisi, GTK4 arayüzü ve C çekirdek modülleri çalışıyor; geliştirme süreci omenspace organizasyonu altında sürüyor.",
       specs: [
         ['Sürüm & Depo', 'v2.8.2 · github.com/omenspace'],
         ['Kart Desteği', '107 Model · 94 Doğrulanmış Kart'],
-        ['Yapı', '~3 MB Rust Servis · GTK4 + Libadwaita'],
+        ['Yapı', '~3 MB Rust D-Bus · GTK4 + Libadwaita'],
         ['Sürücüler', 'hp-wmi (çift PWM) · hp-omen-extra']
       ],
-      benchDesc: 'Eco / Balanced / Performance modlarını, fan hızlarını ve klavye RGB rengini değiştirip dizüstü bilgisayardaki tepkisini görebilirsiniz.'
+      benchDesc: 'Eco, Balanced ve Performance profillerini, fan hızlarını ve klavye RGB rengini değiştirip 3D dizüstü bilgisayardaki tepkisini inceleyebilirsiniz.'
     },
     en: {
       title: 'OMEN Space v2.8.2 — Linux Control App for HP Laptops',
       shortTitle: 'OMEN Space v2.8.2',
       status: 'Open Source · omenspace',
       meta: 'Rust · GTK4 · C DKMS · 107 Boards',
-      desc: 'Open-source Linux fan curve, power profile, and keyboard RGB control app for HP OMEN, Victus, and Transcend laptops. Uses a small Rust daemon, GTK4 interface, and DKMS kernel drivers, now maintained under github.com/omenspace.',
+      desc: 'Open-source Linux fan curve, power profile, and keyboard RGB control app for HP OMEN, Victus, and Transcend laptops. Powered by a lightweight Rust D-Bus daemon, GTK4 frontend, and DKMS kernel drivers under github.com/omenspace.',
       specs: [
         ['Release & Repo', 'v2.8.2 · github.com/omenspace'],
         ['Hardware DB', '107 Models · 94 Verified Boards'],
         ['Stack', '~3 MB Rust D-Bus · GTK4 + Libadwaita'],
         ['Kernel Drivers', 'hp-wmi (dual PWM) · hp-omen-extra']
       ],
-      benchDesc: 'Switch Eco / Balanced / Performance profiles, fan speeds, and 4-zone RGB backlight colors on the 3D HP OMEN 16 laptop.'
+      benchDesc: 'Switch Eco / Balanced / Performance profiles, fan speeds, and 4-zone RGB backlight colors directly on the 3D HP OMEN 16 laptop.'
     },
     de: {
       title: 'OMEN Space v2.8.2 — Linux-Kontrollzentrum für HP-Notebooks',
       shortTitle: 'OMEN Space v2.8.2',
       status: 'Open Source · omenspace',
       meta: 'Rust · GTK4 · C DKMS · 107 Boards',
-      desc: 'Open-Source-Tool zur Steuerung von Lüfterkurven, Leistungsprofilen und Tastatur-RGB auf HP OMEN/Victus/Transcend unter Linux mit Rust-Daemon, GTK4-GUI und DKMS-Modulen.',
+      desc: 'Open-Source-Tool zur Steuerung von Lüfterkurven, Leistungsprofilen und Tastatur-RGB auf HP OMEN/Victus/Transcend unter Linux mit Rust-D-Bus-Daemon, GTK4-GUI und DKMS-Modulen unter github.com/omenspace.',
       specs: [
         ['Version & Repo', 'v2.8.2 · github.com/omenspace'],
         ['Datenbank', '107 Modelle · 94 Verifiziert'],
@@ -273,21 +273,21 @@ export const ARCHIVE_PROJECTS = [
     thumb: 'assets/img/microdrone-diy.jpg',
     url: null,
     tr: {
-      name: 'ESP32 Mikro-Drone Projesi',
-      meta: 'ESP32 · TÜBİTAK Şartlı Kabul (Bırakıldı)',
-      desc: 'ESP32 kullanarak hafif bir quadcopter denemesi yaptık. TÜBİTAK’tan şartlı kabul aldık ancak teknik şartlardan dolayı o aşamada bıraktık.',
+      name: 'ESP32 Mikro Quadcopter Çalışması',
+      meta: 'ESP32 · TÜBİTAK Şartlı Kabul (Sonlandırıldı)',
+      desc: "ESP32 tabanlı mikro quadcopter çalışması. TÜBİTAK'tan şartlı kabul aldık ancak teknik şartlar nedeniyle projeyi o aşamada sonlandırdık.",
       tags: ['ESP32', 'Quadcopter', 'TÜBİTAK Şartlı Kabul']
     },
     en: {
-      name: 'ESP32 Micro-Drone Project',
-      meta: 'ESP32 · TÜBİTAK Conditional Acceptance (Discontinued)',
-      desc: 'Lightweight ESP32 quadcopter experiment built to test flight control and low-altitude sensing. Received conditional acceptance from TÜBİTAK, then stopped due to technical constraints.',
+      name: 'ESP32 Micro Quadcopter Study',
+      meta: 'ESP32 · TÜBİTAK Conditional Acceptance (Concluded)',
+      desc: 'ESP32-based micro quadcopter study. Received conditional acceptance from TÜBİTAK, then concluded the project at that stage due to technical constraints.',
       tags: ['ESP32', 'Quadcopter', 'TÜBİTAK Conditional']
     },
     de: {
-      name: 'ESP32-Mikrodrohnen-Projekt',
+      name: 'ESP32-Mikro-Quadcopter-Studie',
       meta: 'ESP32 · TÜBİTAK Bedingte Annahme (Beendet)',
-      desc: 'Leichter ESP32-Quadcopter-Prototyp. Nach bedingter TÜBİTAK-Zusage aus technischen Gründen nicht weitergeführt.',
+      desc: 'ESP32-basierter Mikro-Quadcopter mit bedingter TÜBİTAK-Zusage, aus technischen Gründen in dieser Phase beendet.',
       tags: ['ESP32', 'Quadcopter', 'TÜBİTAK']
     }
   },
@@ -298,7 +298,7 @@ export const ARCHIVE_PROJECTS = [
     tr: {
       name: 'hp-wmi-extended (v2.8.2)',
       meta: 'C · Linux DKMS Çekirdek Modülü · omenspace',
-      desc: 'HP dizüstü bilgisayarlar için çift PWM fan kontrolü, platform profili, GPU MUX ve pil şarj limiti desteği ekleyen bağımsız hp-wmi DKMS sürücüsü.',
+      desc: 'HP dizüstü bilgisayarlar için çift PWM fan kontrolü, platform profili, GPU MUX anahtarı ve pil şarj sınırı desteği ekleyen bağımsız hp-wmi DKMS sürücüsü.',
       tags: ['Linux Kernel C', 'DKMS', 'Secure Boot MOK']
     },
     en: {
@@ -321,7 +321,7 @@ export const ARCHIVE_PROJECTS = [
     tr: {
       name: 'hp-rgb-lighting (v2.8.2)',
       meta: 'C · Linux LED Yardımcı Sürücüsü · omenspace',
-      desc: 'Ana hp-wmi modülüyle çakışmadan 4 bölgeli klavye RGB, kasa ışık çubuğu ve Win-Key kilidini standart Linux LED arayüzü üzerinden sunan hafif sürücü.',
+      desc: 'Ana hp-wmi modülüyle çakışmadan 4 bölgeli klavye RGB aydınlatmasını, kasa ışık çubuğunu ve Win-Key kilidini standart Linux LED arayüzü üzerinden sunan hafif sürücü.',
       tags: ['led-class-multicolor', 'WMI Batch', 'Lightbar']
     },
     en: {
@@ -344,7 +344,7 @@ export const ARCHIVE_PROJECTS = [
     tr: {
       name: 'AlwaysOn',
       meta: 'Rust · Küçük Windows Aracı',
-      desc: 'Windows’ta SetThreadExecutionState çağrısıyla ekranın ve sistemin uykuya geçmesini <1 MB bellek kullanımıyla engelleyen küçük tepsi aracı.',
+      desc: "Windows'ta SetThreadExecutionState çağrısıyla ekranın ve sistemin uykuya geçmesini <1 MB bellek kullanımıyla engelleyen küçük tepsi aracı.",
       tags: ['Rust', 'Win32 API', '<1 MB RAM']
     },
     en: {
@@ -369,60 +369,60 @@ export const I18N = {
     navHome: 'Ana Sayfa',
     navProjects: 'Projeler',
     navAtelier: 'Mockup Atölyesi',
-    kickerHome: 'Burdur MAKÜ · Elektrik-Elektronik Mühendisliği Öğrencisi',
-    heroTitle: 'Gömülü donanım, robotik ve Linux araçlarıyla uğraşan <span class="serif-italic">düz bir mühendislik öğrencisi.</span>',
-    bio1: 'Merhaba, ben Yunus Emre Yılmaz. Burdur Mehmet Akif Ersoy Üniversitesi Elektrik-Elektronik Mühendisliği bölümünde okuyorum. Vaktimin çoğunu PCB çizmek, yarışma/bitirme projeleriyle uğraşmak ve kullandığım Linux dizüstü bilgisayarıma araç yazmakla geçiriyorum.',
-    bio2: 'Şu sıralar 50.000 ₺ destek aldığımız <b>ArUco destekli çoklu robot bitirme projem (RAAS)</b>, bölümler arası katıldığımız <b>TEKNOFEST Automarine İDA</b> projesi ve arkadaşlarla birlikte <b>omenspace</b> altında geliştirdiğimiz <b>OMEN Space v2.8.2</b> üzerine çalışıyorum.',
+    kickerHome: 'Burdur MAKÜ · Elektrik-Elektronik Mühendisliği',
+    heroTitle: '<span class="line-mask"><span class="line-inner">Gömülü donanım,</span></span><span class="line-mask"><span class="line-inner">robotik ve <span class="accent-word">Linux</span></span></span><span class="line-mask"><span class="line-inner">sistem araçları.</span></span>',
+    bio1: 'Burdur Mehmet Akif Ersoy Üniversitesi Elektrik-Elektronik Mühendisliği öğrencisiyim. Güç dağıtım kartları, çoklu mobil robotlar ve Linux çekirdek araçları üzerine çalışıyorum.',
+    bio2: "Bitirme projem olan <b>ArUco Görsel Konumlama Destekli, Çoklu Mobil Robot Kapsama ve Görev Paylaşımı Test Platformu Prototipi</b> için <b>50.000 TL</b> destek aldık. Bölümler arası katıldığımız <b>TEKNOFEST İDA (Automarine)</b> yarışmasında araç elektroniğini üstleniyor, açık kaynakta ise <b>omenspace</b> organizasyonu altında <b>OMEN Space v2.8.2</b>'yi geliştiriyorum.",
     ctaProjects: 'Projeleri Gör',
     ctaAtelier: '3D Mockup Atölyesi',
-    ledgerTitle: 'Öğrenci Künyesi',
+    ledgerTitle: 'Özet Künye',
     ledgerCode: '2026 · TR',
-    lUnivK: 'Okul / Bölüm',
+    lUnivK: 'Üniversite',
     lUnivV: 'MAKÜ · Elektrik-Elektronik Müh.',
-    lRaasK: 'Bitirme (RAAS)',
-    lRaasV: 'TÜBİTAK 2209-A · 50.000 ₺ Destek',
-    lIdaK: 'Yarışma',
-    lIdaV: 'TEKNOFEST İDA · Bölümler Arası',
-    lDroneK: 'Drone Denemesi',
-    lDroneV: 'ESP32 · TÜBİTAK Şartlı Kabul',
-    lLinuxK: 'Açık Kaynak',
-    lLinuxV: 'OMEN Space v2.8.2 (omenspace)',
+    lRaasK: 'RAAS (50.000 TL)',
+    lRaasV: 'TÜBİTAK 2209-A · 3 Mobil Robot',
+    lIdaK: 'Automarine İDA',
+    lIdaV: 'TEKNOFEST · Bölümler Arası',
+    lDroneK: 'ESP32 Drone',
+    lDroneV: 'TÜBİTAK Şartlı Kabul (Sonlandırıldı)',
+    lLinuxK: 'OMEN Space',
+    lLinuxV: 'v2.8.2 · omenspace',
     m1k: 'Bitirme Projesi',
-    m1v: '50.000 ₺ Destek',
+    m1v: '50.000 TL Destek',
     m1s: 'ArUco konumlamalı 3 mobil robot platformu',
     m2k: 'TEKNOFEST İDA',
     m2v: 'Automarine 6S',
     m2s: 'Bölümler arası ekip · 85×65 mm 6S PDB PCB',
-    m3k: 'Mikro-Drone',
-    m3v: 'ESP32 · Şartlı Kabul',
-    m3s: 'TÜBİTAK şartlı kabul sonrası teknik nedenle durdu',
+    m3k: 'ESP32 Drone',
+    m3v: 'Şartlı Kabul',
+    m3s: 'Teknik şartlar nedeniyle o aşamada sonlandı',
     m4k: 'Açık Kaynak',
     m4v: 'OMEN Space v2.8.2',
     m4s: 'HP OMEN / Victus Linux kontrol uygulaması',
-    secPreviewTitle: 'Üzerinde Çalıştığım Başlıca İşler',
-    secPreviewSub: 'Ana sayfayı sadece okunabilir sade bir dizin olarak tuttum; fotoğraf ve şemalar Projeler sayfasında, etkileşimli 3D sahneler ise Mockup Atölyesi sayfasında yer alıyor.',
+    secPreviewTitle: 'Seçili Projeler ve Araçlar',
+    secPreviewSub: 'Ana sayfa yalnızca sade bir dizin olarak düzenlendi; fotoğraf ve şemalar Projeler sayfasında, etkileşimli 3D sahneler ise Mockup Atölyesi içinde yer alıyor.',
     secAllProjects: 'Tüm projeleri incele',
     openDetails: 'Proje Detayı',
     open3dShort: '3D Atölye',
-    secFocusTitle: 'Nelerle Uğraşıyorum?',
+    secFocusTitle: 'Neler Üzerinde Çalışıyorum?',
     f1t: 'Güç Dağıtım & PCB Tasarımı',
-    f1p: '6S batarya beslemeli İDA için sigortalı, hot-swap korumalı, akım ölçümlü ve Jetson / Pixhawk izole çıkışlı özel güç dağıtım kartları çizip lehimliyorum.',
+    f1p: '6S LiPo beslemeli İDA için sigortalı, LM5069 hot-swap korumalı, akım ölçümlü ve Jetson / Pixhawk izole çıkışlı 85×65 mm güç dağıtım kartları tasarlayıp lehimliyorum.',
     f2t: 'Çoklu Robot & İDA Entegrasyonu',
-    f2p: 'Bitirme projemizde 3 mini robotun aynı anda QR hedefe yaklaşıp anlaşarak dönmesini; Automarine’de ise su geçirmez kutu içi kablo ve ESC tesisatını kurguladım.',
+    f2p: "Bitirme projemizde 3 mini robotun QR panellere 10 cm kala haberleşip aynı anda iki kez 90° sağa dönmesini; Automarine'de ise IP67 su geçirmez kutu içi kablo ve ESC tesisatını kurguladım.",
     f3t: 'Linux & Masaüstü Araçları',
-    f3p: 'Kendi laptopumda fanları ve RGB’yi yönetmek için başladığım OMEN Space ve C DKMS sürücüleri zamanla büyüyüp omenspace organizasyonuna dönüştü.',
-    workflowNote: '<b>Çalışma Notu:</b> Yazılım tarafında işi hızlandırmak için yapay zekâ araçlarından aktif olarak yararlanıyor; donanım tasarımını, PCB/tesisat işlerini ve gerçek donanım testlerini bizzat yapıyorum.',
+    f3p: 'HP dizüstü bilgisayarlarda fan devri ve klavye RGB aydınlatmasını yönetmek için yazdığım OMEN Space ve C DKMS sürücüleri omenspace organizasyonu altında gelişmeye devam ediyor.',
+    workflowNote: '<b>Çalışma Notu:</b> Yazılım geliştirme sürecini hızlandırmak için yapay zekâ araçlarından yararlanıyor; donanım tasarımını, PCB/tesisat işlerini ve gerçek donanım testlerini bizzat yürütüyorum.',
     footerLoc: 'Denizli / Burdur · Elektrik-Elektronik Mühendisliği Öğrencisi',
-    footerDesc: 'Projeler, donanım/Linux konuları veya sohbet etmek için mail ya da GitHub üzerinden ulaşabilirsiniz.',
+    footerDesc: 'Donanım, robotik veya Linux projeleri üzerine iletişim kurmak için e-posta ya da GitHub üzerinden ulaşabilirsiniz.',
     // Projects Page
     projKicker: 'Proje Dökümü & Teknik Notlar',
-    projTitle: 'Yaptığım öğrenci projeleri ve açık kaynak araçlar.',
-    projSub: 'Fiziksel donanımı veya stüdyo çıktısı olan projeler görselleriyle; diğer denemeler ve Linux sürücüleri ise sade liste olarak yer alır.',
+    projTitle: 'Mühendislik projeleri ve açık kaynak araçlar.',
+    projSub: 'Fiziksel donanımı veya stüdyo çıktısı bulunan projeler fotoğrafları ve bağlantı şemalarıyla; diğer denemeler ve Linux sürücüleri ise sade liste hâlinde yer alır.',
     fAll: 'Tümü',
     fHw: 'Robotik & Donanım',
     fSw: 'Linux & Yazılım',
     archiveTitle: 'Diğer Denemeler & Linux Sürücüleri',
-    archiveSub: '3D mockup’a gerek duymadan düz başlık ve notlarla eklenen projeler.',
+    archiveSub: "3D mockup'a gerek duymadan düz başlık ve teknik notlarla listelenen çalışmalar.",
     tabUsv: 'Stüdyo İDA',
     tabPcb: '6S PDB Kartı',
     tabSchematic: 'Bağlantı Şeması',
@@ -432,7 +432,7 @@ export const I18N = {
     tabUi: 'Arayüz Yakın Çekim',
     zoomHint: 'Büyütmek için tıklayın',
     openAtelier: '3D Mockup Atölyesinde Aç',
-    inspectPcbBtn: '6S PDB’yi İçinden Çıkar',
+    inspectPcbBtn: "6S PDB'yi İçinden Çıkar",
     openSite: 'Web Sitesi',
     openRepo: 'GitHub Deposu',
     viewRepo: 'GitHub',
@@ -440,7 +440,7 @@ export const I18N = {
     // Atelier Page
     atKicker: 'Ayrı Stüdyo Sayfası · Three.js 3D',
     atTitle: 'Etkileşimli 3D Mockup Atölyesi',
-    atSub: 'RAAS 3 robot senaryosunu, Automarine 6S güç kartının gövdeden çıkışını ve OMEN Space laptopunu doğrudan 3D sahnede deneyebilirsiniz.',
+    atSub: "RAAS 3 robot senaryosunu, Automarine 6S güç kartının gövdeden çıkışını ve OMEN Space'i doğrudan 3D sahnede inceleyebilirsiniz.",
     hudHint: 'Sürükle: 360° · Tekerlek: Yakınlaş · Oklar',
     explodeLabel: 'Patlatma',
     extractPcbOn: '6S PDB İçeride — Yakınlaşıp Çıkar',
@@ -462,7 +462,7 @@ export const I18N = {
     raasMsg1Pre: 'Düz hat takibi aktif · Hedef QR panel',
     raasMsg2Pre: 'Yan hizalama kilitli · Mesafe okunuyor',
     raasMsg3Pre: 'Senkron hız sabit · Engel yok',
-    raasMsg1Neg: 'QR’a uzaklık 10 cm ölçüldü — durdum.',
+    raasMsg1Neg: "QR'a uzaklık 10 cm ölçüldü — durdum.",
     raasMsg2Neg: '10 cm doğrulandı · Aynı anda sağa 90° dönelim.',
     raasMsg3Neg: 'Anlaşıldı · Ardından tekrar sağa 90° (3/3 hazır).'
   },
@@ -472,54 +472,54 @@ export const I18N = {
     navHome: 'Home',
     navProjects: 'Projects',
     navAtelier: 'Mockup Atelier',
-    kickerHome: 'Burdur MAKÜ · Electrical & Electronics Engineering Student',
-    heroTitle: 'Just an engineering student building hardware, robotics, and <span class="serif-italic">practical Linux tools.</span>',
-    bio1: 'Hi, I am Yunus Emre Yılmaz, an Electrical & Electronics Engineering undergraduate at Burdur Mehmet Akif Ersoy University. Most of my time goes into PCB design, student competition/thesis hardware, and Linux utilities for my own laptop.',
-    bio2: 'Right now I am focused on my 50,000 TRY grant-supported <b>RAAS ArUco multi-robot project</b>, our inter-departmental <b>TEKNOFEST Automarine USV</b> entry, and maintaining <b>OMEN Space v2.8.2</b> together under <b>omenspace</b>.',
+    kickerHome: 'Burdur MAKÜ · Electrical & Electronics Engineering',
+    heroTitle: '<span class="line-mask"><span class="line-inner">Embedded hardware,</span></span><span class="line-mask"><span class="line-inner">robotics, and <span class="accent-word">Linux</span></span></span><span class="line-mask"><span class="line-inner">system tools.</span></span>',
+    bio1: 'Electrical & Electronics Engineering undergraduate at Burdur Mehmet Akif Ersoy University. I design power distribution PCBs, multi-mobile robot testbeds, and Linux kernel tools.',
+    bio2: 'Our graduation project—<b>ArUco Vision-Assisted Multi-Mobile Robot Coverage and Task Allocation Test Platform Prototype</b>—received a <b>50,000 TL</b> grant. I lead vehicle electronics for our inter-departmental <b>TEKNOFEST Automarine USV</b> entry and maintain <b>OMEN Space v2.8.2</b> under <b>omenspace</b>.',
     ctaProjects: 'See Projects',
     ctaAtelier: 'Open 3D Atelier',
-    ledgerTitle: 'Student Notes',
+    ledgerTitle: 'Summary Dossier',
     ledgerCode: '2026 · TR',
     lUnivK: 'University',
     lUnivV: 'MAKÜ · Electrical & Electronics Eng.',
-    lRaasK: 'Senior Project',
-    lRaasV: 'TÜBİTAK 2209-A · 50,000 TRY Support',
-    lIdaK: 'Competition',
-    lIdaV: 'TEKNOFEST USV · Inter-Departmental',
-    lDroneK: 'Drone Attempt',
-    lDroneV: 'ESP32 · TÜBİTAK Conditional',
-    lLinuxK: 'Open Source',
-    lLinuxV: 'OMEN Space v2.8.2 (omenspace)',
+    lRaasK: 'RAAS (50,000 TL)',
+    lRaasV: 'TÜBİTAK 2209-A · 3 Mobile Robots',
+    lIdaK: 'Automarine USV',
+    lIdaV: 'TEKNOFEST · Inter-Departmental',
+    lDroneK: 'ESP32 Drone',
+    lDroneV: 'TÜBİTAK Conditional (Concluded)',
+    lLinuxK: 'OMEN Space',
+    lLinuxV: 'v2.8.2 · omenspace',
     m1k: 'Senior Project',
-    m1v: '50,000 TRY Support',
+    m1v: '50,000 TL Grant',
     m1s: '3 mobile rovers with ArUco visual positioning',
     m2k: 'TEKNOFEST USV',
     m2v: 'Automarine 6S',
     m2s: 'Inter-departmental team · 85×65 mm 6S PDB',
     m3k: 'ESP32 Drone',
     m3v: 'Conditional Acceptance',
-    m3s: 'Stopped at that milestone for technical reasons',
+    m3s: 'Concluded at that milestone due to technical constraints',
     m4k: 'Open Source',
     m4v: 'OMEN Space v2.8.2',
     m4s: 'Linux hardware tool for HP OMEN / Victus',
-    secPreviewTitle: 'Main Things I Built or Work On',
-    secPreviewSub: 'I kept the homepage strictly text-only and clean. Photos and schematics live on the Projects page, and interactive 3D scenes stay inside the Mockup Atelier.',
+    secPreviewTitle: 'Selected Projects & Tools',
+    secPreviewSub: 'The homepage stays strictly text-only. Hardware photos and schematics live on the Projects page, while interactive 3D scenes stay inside the Mockup Atelier.',
     secAllProjects: 'View all projects',
     openDetails: 'Details',
     open3dShort: '3D Atelier',
-    secFocusTitle: 'What I Work On',
+    secFocusTitle: 'Focus Areas',
     f1t: 'Power Distribution & PCBs',
-    f1p: 'Designing 6S battery power distribution boards with main fuses, hot-swap protection, current sensing, and isolated thruster/flight-controller rails.',
+    f1p: 'Designing and assembling 85×65 mm 6S PDBs with main MIDI fuses, LM5069 hot-swap protection, current sensing, and isolated thruster/flight-controller rails.',
     f2t: 'Multi-Robot & USV Integration',
-    f2p: 'Programming 3 small rovers to drive straight side-by-side to 10 cm before QR markers, negotiate, and turn right twice together; wiring Automarine electronics.',
+    f2p: 'Coordinating 3 rovers to drive straight side-by-side to 10 cm before QR markers, reach consensus, and turn right twice together; wiring Automarine inside an IP67 box.',
     f3t: 'Linux & Desktop Tools',
-    f3p: 'What started as small scripts for fans and RGB on my own laptop grew into OMEN Space and DKMS modules under the omenspace organization.',
-    workflowNote: '<b>Note:</b> I actively use AI tools to speed up software coding, while doing PCB layout, wiring, debugging, and physical hardware tests hands-on.',
+    f3p: 'Developing OMEN Space and C DKMS kernel drivers for HP laptop fan curves, platform profiles, and RGB lighting under the omenspace organization.',
+    workflowNote: '<b>Workflow Note:</b> I use AI tools to accelerate software implementation, while handling schematic capture, PCB layout, wiring, and physical hardware testing hands-on.',
     footerLoc: 'Denizli / Burdur, Turkey · EEE Undergraduate',
-    footerDesc: 'Feel free to reach out via email or GitHub about hardware, robotics, or Linux projects.',
+    footerDesc: 'Reach out via email or GitHub regarding hardware, robotics, or Linux projects.',
     projKicker: 'Project Archive & Hardware Notes',
-    projTitle: 'Student projects and open-source utilities.',
-    projSub: 'Projects with hardware assemblies or studio renders show photos and schematics; standalone drivers and prototypes are listed plainly without filler 3D.',
+    projTitle: 'Engineering projects and open-source utilities.',
+    projSub: 'Projects with physical hardware or studio renders include photos and schematics; standalone drivers and prototypes are listed plainly without filler 3D.',
     fAll: 'All',
     fHw: 'Robotics & Hardware',
     fSw: 'Linux & Software',
@@ -541,7 +541,7 @@ export const I18N = {
     viewPhoto: 'Photo',
     atKicker: 'Dedicated Studio · Three.js 3D',
     atTitle: 'Interactive 3D Mockup Atelier',
-    atSub: 'Test the 3-rover RAAS QR choreography, extract the 6S PDB from Automarine USV, or control OMEN Space on the 3D laptop.',
+    atSub: 'Test the 3-rover RAAS QR choreography, extract the 85×65 mm 6S PDB from Automarine USV, or control OMEN Space on the 3D laptop.',
     hudHint: 'Drag: 360° · Wheel: Zoom · Arrows',
     explodeLabel: 'Explode',
     extractPcbOn: '6S PDB Inside — Zoom & Extract',
@@ -572,26 +572,26 @@ export const I18N = {
     navHome: 'Startseite',
     navProjects: 'Projekte',
     navAtelier: '3D-Labor',
-    kickerHome: 'Burdur MAKÜ · Elektrotechnik-Student',
-    heroTitle: 'Ein ganz normaler Student zwischen Platinen, Robotern und <span class="serif-italic">Linux-Werkzeugen.</span>',
-    bio1: 'Ich studiere Elektrotechnik an der Universität Burdur Mehmet Akif Ersoy und arbeite praktisch an Stromverteilerplatinen, Studienprojekten und offenen Linux-Tools.',
-    bio2: 'Aktuell beschäftige ich mich mit unserem mit 50.000 TRY geförderten <b>RAAS-Abschlussprojekt</b>, dem fakultätsübergreifenden <b>TEKNOFEST-Automarine-USV</b> und <b>OMEN Space v2.8.2</b> unter <b>omenspace</b>.',
+    kickerHome: 'Burdur MAKÜ · Elektrotechnik',
+    heroTitle: '<span class="line-mask"><span class="line-inner">Embedded Hardware,</span></span><span class="line-mask"><span class="line-inner">Robotik und <span class="accent-word">Linux</span>-</span></span><span class="line-mask"><span class="line-inner">Systemwerkzeuge.</span></span>',
+    bio1: 'Elektrotechnik-Student an der Universität Burdur Mehmet Akif Ersoy mit Fokus auf Stromverteilerplatinen, Multi-Roboter-Systeme und Linux-Kernelwerkzeuge.',
+    bio2: 'Für unsere Abschlussarbeit <b>RAAS (ArUco-Multi-Roboter-Testplattform)</b> erhielten wir <b>50.000 TL</b> Förderung. Im fakultätsübergreifenden <b>TEKNOFEST-Automarine-USV-Team</b> verantworte ich die Fahrzeugelektronik und entwickle unter <b>omenspace</b> <b>OMEN Space v2.8.2</b>.',
     ctaProjects: 'Projekte ansehen',
     ctaAtelier: '3D-Labor öffnen',
     ledgerTitle: 'Kurzprofil',
     ledgerCode: '2026 · TR',
-    lUnivK: 'Studium',
+    lUnivK: 'Universität',
     lUnivV: 'MAKÜ · Elektrotechnik',
-    lRaasK: 'Abschlussarbeit',
-    lRaasV: 'TÜBİTAK 2209-A · 50.000 TRY',
-    lIdaK: 'Wettbewerb',
-    lIdaV: 'TEKNOFEST USV · Teamprojekt',
-    lDroneK: 'Drohne',
-    lDroneV: 'ESP32 · Bedingte Annahme',
-    lLinuxK: 'Open Source',
-    lLinuxV: 'OMEN Space v2.8.2',
+    lRaasK: 'RAAS (50.000 TL)',
+    lRaasV: 'TÜBİTAK 2209-A · 3 Rover',
+    lIdaK: 'Automarine USV',
+    lIdaV: 'TEKNOFEST · Fakultätsübergreifend',
+    lDroneK: 'ESP32-Drohne',
+    lDroneV: 'TÜBİTAK Bedingt (Beendet)',
+    lLinuxK: 'OMEN Space',
+    lLinuxV: 'v2.8.2 · omenspace',
     m1k: 'Abschlussprojekt',
-    m1v: '50.000 TRY Förderung',
+    m1v: '50.000 TL Förderung',
     m1s: '3 mobile Rover mit ArUco-Ortung',
     m2k: 'TEKNOFEST USV',
     m2v: 'Automarine 6S',
@@ -607,13 +607,13 @@ export const I18N = {
     secAllProjects: 'Alle Projekte ansehen',
     openDetails: 'Details',
     open3dShort: '3D-Labor',
-    secFocusTitle: 'Woran ich arbeite',
+    secFocusTitle: 'Arbeitsbereiche',
     f1t: 'Stromverteilung & Platinen',
-    f1p: 'Entwurf von 6S-PDB-Platinen mit Sicherung, Hot-Swap-Schutz, Strommessung und isolierten Ausgängen für Antriebe und Flugcontroller.',
+    f1p: 'Entwurf von 85×65 mm 6S-PDB-Platinen mit Sicherung, LM5069 Hot-Swap-Schutz, Strommessung und isolierten Ausgängen für Antriebe und Flugcontroller.',
     f2t: 'Multi-Roboter & USV-Aufbau',
-    f2p: 'Synchrones Fahren von 3 kleinen Rovern bis 10 cm vor QR-Tafeln inkl. Abstimmung und zweimaligem Rechtsabbiegen.',
+    f2p: 'Synchrones Fahren von 3 kleinen Rovern bis 10 cm vor QR-Tafeln inkl. Abstimmung und zweimaligem Rechtsabbiegen sowie IP67-Elektronik für Automarine.',
     f3t: 'Linux & Systemwerkzeuge',
-    f3p: 'Lüfter- und RGB-Werkzeuge für HP-Notebooks unter Linux gemeinsam in der Organisation omenspace.',
+    f3p: 'Lüfter-, Profil- und RGB-Werkzeuge für HP-Notebooks unter Linux gemeinsam in der Organisation omenspace.',
     workflowNote: '<b>Hinweis:</b> Für Software nutze ich KI-Tools zur Beschleunigung; Platinenlayout, Verkabelung und Tests am echten Gerät führe ich selbst durch.',
     footerLoc: 'Denizli / Burdur, Türkei · Elektrotechnik-Student',
     footerDesc: 'Kontakt jederzeit per E-Mail oder GitHub.',
@@ -641,7 +641,7 @@ export const I18N = {
     viewPhoto: 'Foto',
     atKicker: 'Eigenes 3D-Labor · Three.js',
     atTitle: 'Interaktives 3D-Mockup-Labor',
-    atSub: 'Testen Sie das 3-Rover-QR-Manöver, fahren Sie die 6S-PDB-Platine aus Automarine heraus oder steuern Sie OMEN Space.',
+    atSub: 'Testen Sie das 3-Rover-QR-Manöver, fahren Sie die 85×65 mm 6S-PDB-Platine aus Automarine heraus oder steuern Sie OMEN Space.',
     hudHint: 'Ziehen: 360° · Scrollen: Zoom',
     explodeLabel: 'Explosion',
     extractPcbOn: '6S PDB herausfahren',

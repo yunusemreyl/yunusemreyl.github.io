@@ -46,26 +46,49 @@ export function refreshIcons() {
 }
 
 export function refreshScrollAnimations(scope = document) {
+  const root = scope && typeof scope.querySelectorAll === 'function' ? scope : document;
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const gsap = window.gsap;
-  if (!gsap || reduce) return;
+
+  const lineInners = Array.from(root.querySelectorAll('.line-inner:not([data-gsap-done])'));
+  const heroItems = Array.from(root.querySelectorAll('[data-hero-anim]:not([data-gsap-done])'));
+  const revealItems = Array.from(root.querySelectorAll('[data-reveal]:not([data-gsap-done])'));
+  const rules = Array.from(root.querySelectorAll('.rule-draw:not([data-gsap-done])'));
+
+  if (!gsap || reduce) {
+    [...lineInners, ...heroItems, ...revealItems, ...rules].forEach((el) => {
+      el.dataset.gsapDone = '1';
+      el.style.opacity = '';
+      el.style.transform = '';
+    });
+    return;
+  }
 
   if (window.ScrollTrigger) {
     gsap.registerPlugin(window.ScrollTrigger);
   }
 
-  const heroItems = scope.querySelectorAll('[data-hero-anim]');
-  if (heroItems.length) {
+  if (lineInners.length) {
+    lineInners.forEach((el) => {
+      el.dataset.gsapDone = '1';
+    });
     gsap.fromTo(
-      heroItems,
-      { y: 20, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.72, stagger: 0.08, ease: 'power3.out', clearProps: 'transform' }
+      lineInners,
+      { yPercent: 105 },
+      { yPercent: 0, duration: 0.78, stagger: 0.08, ease: 'power4.out', clearProps: 'transform' }
     );
   }
 
-  const revealItems = Array.from(scope.querySelectorAll('[data-reveal]')).filter(
-    (el) => !el.dataset.gsapDone
-  );
+  if (heroItems.length) {
+    heroItems.forEach((el) => {
+      el.dataset.gsapDone = '1';
+    });
+    gsap.fromTo(
+      heroItems,
+      { y: 18, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.7, stagger: 0.07, ease: 'power3.out', clearProps: 'transform,opacity' }
+    );
+  }
 
   if (revealItems.length) {
     if (window.ScrollTrigger) {
@@ -74,14 +97,14 @@ export function refreshScrollAnimations(scope = document) {
         const delaySec = Number(el.dataset.delay || 0) / 1000;
         gsap.fromTo(
           el,
-          { y: 18, opacity: 0 },
+          { y: 16, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.65,
+            duration: 0.62,
             delay: delaySec,
             ease: 'power2.out',
-            clearProps: 'transform',
+            clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: el,
               start: 'top 92%',
@@ -91,30 +114,38 @@ export function refreshScrollAnimations(scope = document) {
         );
       });
     } else {
+      revealItems.forEach((el) => {
+        el.dataset.gsapDone = '1';
+      });
       gsap.fromTo(
         revealItems,
         { y: 16, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.55, stagger: 0.06, ease: 'power2.out', clearProps: 'transform' }
+        { y: 0, opacity: 1, duration: 0.55, stagger: 0.06, ease: 'power2.out', clearProps: 'transform,opacity' }
       );
     }
   }
 
-  const rules = scope.querySelectorAll('.rule-draw');
-  if (rules.length && window.ScrollTrigger) {
-    rules.forEach((r) => {
-      if (r.dataset.gsapDone) return;
-      r.dataset.gsapDone = '1';
-      gsap.fromTo(
-        r,
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          duration: 0.85,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: r, start: 'top 94%', once: true }
-        }
-      );
-    });
+  if (rules.length) {
+    if (window.ScrollTrigger) {
+      rules.forEach((r) => {
+        r.dataset.gsapDone = '1';
+        gsap.fromTo(
+          r,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            duration: 0.85,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: { trigger: r, start: 'top 94%', once: true }
+          }
+        );
+      });
+    } else {
+      rules.forEach((r) => {
+        r.dataset.gsapDone = '1';
+      });
+    }
   }
 }
 
@@ -191,6 +222,7 @@ export function initSiteChrome(onLangChange) {
       syncLangButtons(lang);
       applyTranslations(lang);
       refreshIcons();
+      refreshScrollAnimations(document);
       if (onLangChange) onLangChange(lang);
     });
   });
