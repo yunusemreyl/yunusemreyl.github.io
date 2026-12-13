@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yunus Emre Yılmaz — EEM Öğrencisi · Donanım, Robotik &amp; Linux</title>
-<meta name="description" content="Yunus Emre Yılmaz — Burdur MAKÜ Elektrik-Elektronik Mühendisliği öğrencisi. RAAS 50.000 TL destekli bitirme projesi, Automarine TEKNOFEST İDA ve OMEN Space.">
+<title>Yunus Emre Yılmaz — EEM Öğrencisi · Gömülü Donanım, IoT &amp; OEM Çözümleri</title>
+<meta name="description" content="Yunus Emre Yılmaz — Burdur MAKÜ Elektrik-Elektronik Mühendisliği öğrencisi. OMEN Space GitHub organizasyonu, RAAS 50.000 TL destekli bitirme projesi ve Automarine TEKNOFEST İDA.">
 <link rel="icon" href="avatar.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -16,23 +16,18 @@
 <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 <a class="skip-link" href="#main" data-i="skip">İçeriğe geç</a>
 
-<header class="site-header">
-  <div class="wrap hdr-in">
-    <a class="brand" href="index.html">
+<div class="dock-wrap">
+  <header class="floating-dock">
+    <a class="dock-brand" href="index.html">
       <span class="brand-dot" aria-hidden="true"></span>
-      <div class="brand-meta">
-        <span class="brand-name">Yunus Emre Yılmaz</span>
-        <span class="brand-tag" data-i="brandTag">MAKÜ · EEM Öğrencisi</span>
-      </div>
+      <span>Yunus Emre</span>
     </a>
-
-    <nav class="nav-links" aria-label="Ana menü">
+    <nav class="dock-nav" aria-label="Ana menü">
       <a href="index.html" class="active" data-i="navHome">Ana Sayfa</a>
       <a href="projects.html" data-i="navProjects">Projeler</a>
       <a href="atelier.html" data-i="navAtelier">Mockup Atölyesi</a>
-      <a href="https://omenspace.github.io" target="_blank" rel="noopener">OMEN Space</a>
+      <a href="https://github.com/omenspace" target="_blank" rel="noopener">OMEN Space ↗</a>
     </nav>
-
     <div class="hdr-tools">
       <div class="lang-group" role="group" aria-label="Language selector">
         <button type="button" class="lang-btn on" data-lang="tr">TR</button>
@@ -43,155 +38,156 @@
         <i data-lucide="menu"></i>
       </button>
     </div>
-  </div>
+  </header>
   <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobil menü">
     <a href="index.html" class="active" data-i="navHome">Ana Sayfa</a>
     <a href="projects.html" data-i="navProjects">Projeler</a>
     <a href="atelier.html" data-i="navAtelier">Mockup Atölyesi</a>
-    <a href="https://omenspace.github.io" target="_blank" rel="noopener">OMEN Space</a>
+    <a href="https://github.com/omenspace" target="_blank" rel="noopener">github.com/omenspace</a>
   </nav>
-</header>
+</div>
 
 <main id="main">
-  <section class="hero-studio">
+  <section class="hero-center">
     <div class="wrap">
-      <div class="hero-layout">
-        <div>
-          <div class="kicker-line" data-hero-anim data-i="kickerHome">Burdur MAKÜ · Elektrik-Elektronik Mühendisliği</div>
-          <h1 data-hero-anim data-i-html="heroTitle"></h1>
-          <p class="hero-lead" data-hero-anim data-i-html="bio1"></p>
-          <p class="hero-sub" data-hero-anim data-i-html="bio2"></p>
-          <div class="hero-actions" data-hero-anim>
-            <a href="projects.html" class="btn btn-primary">
-              <span data-i="ctaProjects">Projeleri Gör</span>
-              <i data-lucide="arrow-up-right"></i>
-            </a>
-            <a href="atelier.html" class="btn">
-              <i data-lucide="box"></i>
-              <span data-i="ctaAtelier">3D Mockup Atölyesi</span>
-            </a>
-          </div>
-        </div>
-
-        <aside class="dossier-panel" data-hero-anim aria-label="Özet künye">
-          <div class="dossier-head">
-            <span class="dossier-title" data-i="ledgerTitle">Özet Künye</span>
-            <span class="dossier-code" data-i="ledgerCode">2026 · TR</span>
-          </div>
-          <div class="dossier-row">
-            <span class="dossier-k" data-i="lUnivK">Üniversite</span>
-            <span class="dossier-v" data-i="lUnivV">MAKÜ · Elektrik-Elektronik Müh.</span>
-          </div>
-          <div class="dossier-row">
-            <span class="dossier-k" data-i="lRaasK">RAAS (50.000 TL)</span>
-            <span class="dossier-v" data-i="lRaasV">TÜBİTAK 2209-A · 3 Mobil Robot</span>
-          </div>
-          <div class="dossier-row">
-            <span class="dossier-k" data-i="lIdaK">Automarine İDA</span>
-            <span class="dossier-v" data-i="lIdaV">TEKNOFEST · Bölümler Arası</span>
-          </div>
-          <div class="dossier-row">
-            <span class="dossier-k" data-i="lDroneK">ESP32 Drone</span>
-            <span class="dossier-v" data-i="lDroneV">TÜBİTAK Şartlı Kabul (Sonlandırıldı)</span>
-          </div>
-          <div class="dossier-row">
-            <span class="dossier-k" data-i="lLinuxK">OMEN Space</span>
-            <span class="dossier-v" data-i="lLinuxV">v2.8.2 · omenspace</span>
-          </div>
-        </aside>
-      </div>
-
-      <div class="metrics-strip" data-reveal data-delay="60">
-        <div class="metric-cell">
-          <span class="metric-k" data-i="m1k">Bitirme Projesi</span>
-          <span class="metric-v" data-i="m1v">50.000 TL Destek</span>
-          <span class="metric-s" data-i="m1s">ArUco konumlamalı 3 mobil robot platformu</span>
-        </div>
-        <div class="metric-cell">
-          <span class="metric-k" data-i="m2k">TEKNOFEST İDA</span>
-          <span class="metric-v" data-i="m2v">Automarine 6S</span>
-          <span class="metric-s" data-i="m2s">Bölümler arası ekip · 85×65 mm 6S PDB PCB</span>
-        </div>
-        <div class="metric-cell">
-          <span class="metric-k" data-i="m3k">ESP32 Drone</span>
-          <span class="metric-v" data-i="m3v">Şartlı Kabul</span>
-          <span class="metric-s" data-i="m3s">Teknik şartlar nedeniyle o aşamada sonlandı</span>
-        </div>
-        <div class="metric-cell">
-          <span class="metric-k" data-i="m4k">Açık Kaynak</span>
-          <span class="metric-v" data-i="m4v">OMEN Space v2.8.2</span>
-          <span class="metric-s" data-i="m4s">HP OMEN / Victus Linux kontrol uygulaması</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="ticker-band" aria-hidden="true">
-    <div class="ticker-track">
-      <span>6S PDB 85×65 mm</span>
-      <span>ArUco 3-Robot Kapsama</span>
-      <span>TEKNOFEST İDA</span>
-      <span>Rust D-Bus</span>
-      <span>Linux DKMS</span>
-      <span>Pixhawk 6C</span>
-      <span>Jetson Orin Nano</span>
-      <span>TÜBİTAK 2209-A</span>
-      <span>6S PDB 85×65 mm</span>
-      <span>ArUco 3-Robot Kapsama</span>
-      <span>TEKNOFEST İDA</span>
-      <span>Rust D-Bus</span>
-      <span>Linux DKMS</span>
-      <span>Pixhawk 6C</span>
-      <span>Jetson Orin Nano</span>
-      <span>TÜBİTAK 2209-A</span>
-    </div>
-  </div>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <div>
-          <h2 data-i="secPreviewTitle">Seçili Projeler ve Araçlar</h2>
-          <p data-i="secPreviewSub"></p>
-        </div>
-        <a href="projects.html" class="text-link">
-          <span data-i="secAllProjects">Tüm projeleri incele</span>
-          <i data-lucide="arrow-right"></i>
+      <div class="hero-pill" data-hero-anim data-i="heroPill">Yunus Emre Yılmaz · MAKÜ Elektrik-Elektronik Mühendisliği</div>
+      <h1 data-hero-anim data-i-html="heroTitle"></h1>
+      <p class="hero-lead" data-hero-anim data-i="heroSubLead">Güç elektroniği kartları, Raspberry Pi tabanlı çoklu robot sistemleri, TEKNOFEST İDA ve açık kaynak Linux çekirdek araçları üzerine çalışan mühendislik öğrencisiyim.</p>
+      <div class="hero-actions" data-hero-anim>
+        <a href="projects.html" class="btn btn-primary">
+          <span data-i="ctaProjects">Projeleri Gör</span>
+          <i data-lucide="arrow-up-right"></i>
+        </a>
+        <a href="atelier.html" class="btn">
+          <i data-lucide="box"></i>
+          <span data-i="ctaAtelier">3D Mockup Atölyesi</span>
         </a>
       </div>
-
-      <div id="homeCatalog" class="catalog-list"></div>
     </div>
   </section>
 
-  <section class="section" style="padding-top:6px;">
+  <section class="bento-section">
     <div class="wrap">
-      <div class="rule-draw" style="margin-bottom:36px;"></div>
-      <div class="sec-head" data-reveal>
-        <div>
-          <h2 data-i="secFocusTitle">Neler Üzerinde Çalışıyorum?</h2>
+      <div class="bento-grid">
+        <article class="span-7 bento-card bento-emerald" data-reveal>
+          <div class="bento-head">
+            <span class="badge badge-pine" data-i="bentoOmenBadge">GitHub Organizasyonu · Ekip</span>
+            <span class="badge">v2.8.2</span>
+          </div>
+          <h2 data-i="bentoOmenTitle">OMEN Space — Artık Bir Ekip Projesi</h2>
+          <p data-i="bentoOmenDesc">Kişisel bir projeden çıkarılarak GitHub'da omenspace organizasyonu hâline getirilen ve artık bir ekip tarafından sürdürülüyor olan kontrol merkezi; HP OMEN, Victus ve Transcend dizüstü bilgisayarlar için Rust D-Bus servisi, GTK4 arayüz ve DKMS çekirdek sürücüleriyle geliştiriliyor.</p>
+          <div class="bento-chips">
+            <span class="badge">Rust</span>
+            <span class="badge">GTK4</span>
+            <span class="badge">C DKMS</span>
+            <span class="badge">107 Kart</span>
+          </div>
+          <div class="bento-actions">
+            <a href="https://github.com/omenspace" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+              <i data-lucide="external-link"></i>
+              <span data-i="openOrg">GitHub Organizasyonu</span>
+            </a>
+            <a href="https://omenspace.github.io" target="_blank" rel="noopener" class="btn btn-sm">
+              <i data-lucide="globe"></i>
+              <span data-i="openSite">Web Sitesi</span>
+            </a>
+            <a href="atelier.html?project=omenspace" class="btn btn-sm">
+              <i data-lucide="box"></i>
+              <span data-i="open3dShort">3D Atölye</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="span-5 bento-card bento-amber" data-reveal data-delay="60">
+          <div class="bento-head">
+            <span class="badge badge-amber" data-i="bentoRaasBadge">50.000 TL Destek</span>
+            <span class="badge">TÜBİTAK 2209-A</span>
+          </div>
+          <h2 data-i="bentoRaasTitle">ArUco Görsel Konumlama Destekli, Çoklu Mobil Robot Kapsama ve Görev Paylaşımı Test Platformu Prototipi</h2>
+          <p data-i="bentoRaasDesc">50.000 TL destekle geliştirilen bitirme projesinde kamera, tepedeki direkte değil ortadaki Raspberry Pi tabanlı ana robotta yer alır. Ana robot QR panelleri okuyup diğer iki robotu yönlendirir; 10 cm kala anlaşarak aynı anda iki kez 90° sağa dönerler.</p>
+          <div class="bento-chips">
+            <span class="badge">Raspberry Pi + Kamera</span>
+            <span class="badge">4× QR</span>
+            <span class="badge">3 Robot</span>
+          </div>
+          <div class="bento-actions">
+            <a href="projects.html#raas" class="btn btn-sm">
+              <span data-i="openDetails">Proje Detayı</span>
+              <i data-lucide="arrow-up-right"></i>
+            </a>
+            <a href="atelier.html?project=raas" class="btn btn-primary btn-sm">
+              <i data-lucide="box"></i>
+              <span data-i="open3dShort">3D Atölye</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="span-5 bento-card bento-teal" data-reveal data-delay="90">
+          <div class="bento-head">
+            <span class="badge badge-pine" data-i="bentoIdaBadge">Bölümler Arası · TEKNOFEST İDA</span>
+          </div>
+          <h2 data-i="bentoIdaTitle">Automarine — Bölümler Arası TEKNOFEST İDA</h2>
+          <p data-i="bentoIdaDesc">Farklı bölümlerden ekip arkadaşlarıyla TEKNOFEST İDA yarışması için geliştirdiğimiz insansız deniz aracı. Araç içinde 85×65 mm özel 6S PDB güç dağıtım kartı ve çift DEGZ Mitras itici kontrolü bulunur.</p>
+          <div class="bento-chips">
+            <span class="badge">85×65 mm 6S PDB</span>
+            <span class="badge">2× DEGZ Mitras</span>
+          </div>
+          <div class="bento-actions">
+            <a href="projects.html#automarine" class="btn btn-sm">
+              <span data-i="openDetails">Proje Detayı</span>
+              <i data-lucide="arrow-up-right"></i>
+            </a>
+            <a href="atelier.html?project=automarine&amp;inspect=pcb" class="btn btn-amber btn-sm">
+              <i data-lucide="cpu"></i>
+              <span data-i="inspectPcbBtn">6S PDB'yi İçinden Çıkar</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="span-4 bento-card" data-reveal data-delay="120">
+          <div class="bento-head">
+            <span class="badge badge-amber" data-i="bentoDroneBadge">TÜBİTAK Şartlı Kabul</span>
+          </div>
+          <h2 data-i="bentoDroneTitle">ESP32 Mikro-Drone Çalışması</h2>
+          <p data-i="bentoDroneDesc">ESP32 tabanlı hafif quadcopter denemesi. TÜBİTAK'tan şartlı kabul aldık ancak teknik şartlar nedeniyle projeyi o aşamada sonlandırdık.</p>
+          <div class="bento-actions">
+            <a href="projects.html#microdrone" class="btn btn-sm">
+              <span data-i="openDetails">Proje Detayı</span>
+              <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <article class="span-3 bento-card" data-reveal data-delay="150">
+          <h2 data-i="bentoLinksTitle">Ekip &amp; Bağlantılar</h2>
+          <div class="quick-links">
+            <a href="https://github.com/omenspace" target="_blank" rel="noopener">
+              <span>github.com/omenspace</span>
+              <i data-lucide="arrow-up-right"></i>
+            </a>
+            <a href="https://github.com/yunusemreyl" target="_blank" rel="noopener">
+              <span>github.com/yunusemreyl</span>
+              <i data-lucide="arrow-up-right"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/yunusemreyl" target="_blank" rel="noopener">
+              <span>LinkedIn</span>
+              <i data-lucide="arrow-up-right"></i>
+            </a>
+            <a href="mailto:ye.yilmaz@outlook.com">
+              <span>ye.yilmaz@outlook.com</span>
+              <i data-lucide="mail"></i>
+            </a>
+          </div>
+        </article>
+
+        <div class="span-12 bento-card bento-bar" data-reveal data-delay="180">
+          <div data-i-html="bentoNoteHtml"></div>
+          <a href="projects.html" class="btn btn-sm">
+            <span data-i="ctaProjects">Projeleri Gör</span>
+            <i data-lucide="arrow-up-right"></i>
+          </a>
         </div>
       </div>
-
-      <div class="notes-grid" data-reveal>
-        <article class="note-col">
-          <span class="note-num">01 / PCB &amp; POWER</span>
-          <h3 data-i="f1t">Güç Dağıtım &amp; PCB Tasarımı</h3>
-          <p data-i="f1p"></p>
-        </article>
-        <article class="note-col">
-          <span class="note-num">02 / ROBOTICS &amp; USV</span>
-          <h3 data-i="f2t">Çoklu Robot &amp; İDA Entegrasyonu</h3>
-          <p data-i="f2p"></p>
-        </article>
-        <article class="note-col">
-          <span class="note-num">03 / LINUX &amp; RUST</span>
-          <h3 data-i="f3t">Linux &amp; Masaüstü Araçları</h3>
-          <p data-i="f3p"></p>
-        </article>
-      </div>
-
-      <div class="student-note" data-reveal data-delay="90" data-i-html="workflowNote"></div>
     </div>
   </section>
 </main>
@@ -203,10 +199,10 @@
       <p style="font-size:14px;color:var(--muted);margin:4px 0 0" data-i="footerDesc"></p>
     </div>
     <div class="foot-links">
-      <a href="mailto:ye.yilmaz@outlook.com">ye.yilmaz@outlook.com</a>
-      <a href="https://github.com/yunusemreyl" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/omenspace" target="_blank" rel="noopener">github.com/omenspace</a>
+      <a href="https://github.com/yunusemreyl" target="_blank" rel="noopener">github.com/yunusemreyl</a>
       <a href="https://www.linkedin.com/in/yunusemreyl" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://omenspace.github.io" target="_blank" rel="noopener">omenspace.github.io</a>
+      <a href="mailto:ye.yilmaz@outlook.com">ye.yilmaz@outlook.com</a>
     </div>
   </div>
 </footer>
@@ -216,53 +212,8 @@
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
 <script type="module">
-import { HOME_INDEX, I18N } from './assets/js/data.js';
-import { initSiteChrome, refreshIcons, refreshScrollAnimations } from './assets/js/site.js';
-
-let currentLang = 'tr';
-
-function renderCatalog(lang) {
-  const wrap = document.getElementById('homeCatalog');
-  if (!wrap) return;
-  const dict = I18N[lang] || I18N.tr;
-  wrap.innerHTML = HOME_INDEX.map((item, idx) => {
-    const t = item[lang] || item.tr;
-    return `
-      <article class="catalog-row" data-reveal data-delay="${idx * 65}">
-        <div class="catalog-num">${item.num}</div>
-        <div class="catalog-body">
-          <div class="catalog-tags">
-            <span class="badge ${item.badgeClass}">${t.status}</span>
-            <span class="badge">${t.tag}</span>
-          </div>
-          <h3>${t.title}</h3>
-          <p>${t.summary}</p>
-        </div>
-        <div class="catalog-actions">
-          <a href="projects.html#${item.id}" class="btn btn-sm">
-            <span>${dict.openDetails}</span>
-            <i data-lucide="arrow-up-right"></i>
-          </a>
-          ${item.atelierUrl ? `
-            <a href="${item.atelierUrl}" class="btn btn-primary btn-sm">
-              <i data-lucide="box"></i>
-              <span>${dict.open3dShort}</span>
-            </a>
-          ` : ''}
-        </div>
-      </article>
-    `;
-  }).join('');
-  refreshIcons();
-  refreshScrollAnimations(wrap);
-}
-
-const getLang = initSiteChrome((nextLang) => {
-  currentLang = nextLang;
-  renderCatalog(currentLang);
-});
-currentLang = getLang();
-renderCatalog(currentLang);
+import { initSiteChrome } from './assets/js/site.js';
+initSiteChrome();
 </script>
 </body>
 </html>

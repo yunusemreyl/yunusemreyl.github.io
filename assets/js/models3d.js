@@ -41,24 +41,24 @@ export const HOTSPOTS = {
   raas: [
     {
       id: 1,
-      pos: [0.0, 2.38, -0.92],
-      tr: { title: '2020 Alüminyum Portal & Tepe Kamerası', desc: 'Tüm alanı yukarıdan gören sabit konumlama kamerası ve alüminyum çerçeve.' },
-      en: { title: '2020 Aluminum Gantry & Overhead Camera', desc: 'Fixed top-rail camera monitoring all 3 rovers on the test pad.' },
-      de: { title: '2020 Alu-Portal & Deckenkamera', desc: 'Deckenkamera zur Ortung aller drei Rover im Testfeld.' }
+      pos: [-0.22, 0.30, 0.18],
+      tr: { title: 'Ana Cihaz (Raspberry Pi + Kamera)', desc: 'Üzerindeki kamerayla QR panellerini okuyup diğer iki robotu yönlendiren Raspberry Pi tabanlı ana robot.' },
+      en: { title: 'Main Unit (Raspberry Pi + Camera)', desc: 'Raspberry Pi-based lead rover reading the QR boards via its onboard camera and directing the other two rovers.' },
+      de: { title: 'Hauptgerät (Raspberry Pi + Kamera)', desc: 'Raspberry-Pi-basierter Leit-Rover, der die QR-Tafeln über seine Bordkamera liest und die beiden anderen Rover steuert.' }
     },
     {
       id: 2,
       pos: [-0.34, 1.48, -0.90],
-      tr: { title: '4× Askılı QR / ArUco Hedef Paneli', desc: 'Robotların düz yaklaşıp önünde 10 cm kala hizalandığı askılı QR paneller.' },
-      en: { title: '4× Suspended QR / ArUco Panels', desc: 'Hanging QR wall where all 3 rovers stop at 10 cm clearance.' },
-      de: { title: '4× Abgehängte QR-Tafeln', desc: 'QR-Zielwand, vor der alle 3 Rover bei 10 cm anhalten.' }
+      tr: { title: '4× Askılı QR / ArUco Paneli', desc: '2020 alüminyum çerçeveye asılı, ana cihaz kamerasının mesafe ve hizalama için okuduğu QR panelleri.' },
+      en: { title: '4× Suspended QR / ArUco Panels', desc: 'QR panels hanging on the 2020 aluminum frame, read by the main unit camera for distance and alignment.' },
+      de: { title: '4× Abgehängte QR- / ArUco-Tafeln', desc: 'Am 2020-Alurahmen hängende QR-Tafeln, die von der Kamera des Hauptgeräts für Abstand und Ausrichtung gelesen werden.' }
     },
     {
       id: 3,
-      pos: [-0.22, 0.24, 0.25],
-      tr: { title: '3× Eşzamanlı Mobil Robot (R1–R3)', desc: 'Yan yana düz gidip QR’a 10 cm kala anlaşır, ardından aynı anda 2 kez sağa 90° dönerler.' },
-      en: { title: '3× Synchronized Rovers (R1–R3)', desc: 'Drive straight side-by-side to 10 cm before QR, agree, then turn right 90° twice together.' },
-      de: { title: '3× Synchrone Rover (R1–R3)', desc: 'Fahren nebeneinander bis 10 cm vor QR, stimmen sich ab und biegen zweimal rechts ab.' }
+      pos: [0.38, 0.20, 0.25],
+      tr: { title: 'Yönlendirilen Robotlar (R1 & R3)', desc: 'Ana cihazdan gelen komutla 10 cm mesafede durup aynı anda iki kez 90° sağa dönen mobil robotlar.' },
+      en: { title: 'Guided Rovers (R1 & R3)', desc: 'Mobile rovers following commands from the main unit, stopping at 10 cm clearance and turning right 90° twice together.' },
+      de: { title: 'Gesteuerte Rover (R1 & R3)', desc: 'Mobile Rover, die per Befehl des Hauptgeräts bei 10 cm anhalten und gemeinsam zweimal um 90° rechts abbiegen.' }
     }
   ],
   omenspace: [
@@ -437,7 +437,7 @@ function buildRaas() {
     arena.add(led);
   });
 
-  // Overhead 2020 Gantry Arch at z = -0.92 (QR end of arena)
+  // 2020 Aluminum Gantry Arch at z = -0.92 (QR end of arena)
   const gantry = new THREE.Group();
   [-1.60, 1.60].forEach((x) => {
     const col = new THREE.Mesh(new THREE.BoxGeometry(0.07, 2.42, 0.07), aluMat);
@@ -449,12 +449,6 @@ function buildRaas() {
   const midRail = new THREE.Mesh(new THREE.BoxGeometry(3.22, 0.06, 0.06), aluMat);
   midRail.position.set(0, 1.88, -0.92);
   gantry.add(topRail, midRail);
-
-  const camBody = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.08, 0.14), makeMat(0x166534, 0.3, 0.4));
-  camBody.position.set(0, 2.34, -0.92);
-  const camLens = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.07, 16), darkMat);
-  camLens.position.set(0, 2.27, -0.92);
-  gantry.add(camBody, camLens);
 
   // 4 Suspended Wood-Framed QR Panels facing +Z toward the approaching rovers
   [-1.02, -0.34, 0.34, 1.02].forEach((px, idx) => {
@@ -531,8 +525,34 @@ function buildRaas() {
     r.add(commRing);
 
     if (idx === 1) {
+      const rpiMat = makeMat(0x15803d, 0.25, 0.45);
+      const rpiBoard = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.022, 0.14), rpiMat);
+      rpiBoard.position.set(0, 0.105, 0);
+      r.add(rpiBoard);
+
+      [-0.052, 0.052].forEach((px) => {
+        const portBlock = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.028, 0.036), aluMat);
+        portBlock.position.set(px, 0.126, 0.055);
+        r.add(portBlock);
+      });
+
+      const camMount = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.05, 0.025), darkMat);
+      camMount.position.set(0, 0.138, -0.065);
+      r.add(camMount);
+
+      const camGroup = new THREE.Group();
+      camGroup.position.set(0, 0.165, -0.09);
+      camGroup.rotation.x = 0.25;
+
+      const camBody = new THREE.Mesh(new THREE.BoxGeometry(0.082, 0.054, 0.032), darkMat);
+      const camLens = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.021, 0.026, 18), makeMat(0x0b0f17, 0.65, 0.25));
+      camLens.rotation.x = Math.PI / 2;
+      camLens.position.set(0, 0, -0.024);
+      camGroup.add(camBody, camLens);
+      r.add(camGroup);
+
       const estop = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.024, 0.036, 14), redBtn);
-      estop.position.set(0, 0.115, -0.08);
+      estop.position.set(0, 0.115, 0.08);
       r.add(estop);
     }
 

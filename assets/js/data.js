@@ -8,19 +8,19 @@ export const HOME_INDEX = [
       status: 'Bitirme · 50.000 TL Destek',
       tag: 'TÜBİTAK 2209-A · 3 Mobil Robot',
       title: 'ArUco Görsel Konumlama Destekli, Çoklu Mobil Robot Kapsama ve Görev Paylaşımı Test Platformu Prototipi',
-      summary: "Üniversitede 50.000 TL destek aldığımız bitirme projesi. Tepe kameralı ve askılı QR hedefli alanda 3 robot yan yana düz ilerleyip QR'a 10 cm kala haberleşerek aynı anda iki kez 90° sağa dönüyor."
+      summary: "Üniversitede 50.000 TL destek aldığımız bitirme projesi. Üzerinde Raspberry Pi ve kamera bulunan ana robot askılı QR panellerini okuyarak diğer iki robotu yönlendiriyor; QR'a 10 cm kala üç robot aynı anda iki kez 90° sağa dönüyor."
     },
     en: {
       status: 'Thesis · 50,000 TL Grant',
       tag: 'TÜBİTAK 2209-A · 3 Rovers',
       title: 'ArUco Vision-Assisted Multi-Mobile Robot Coverage and Task Allocation Test Platform Prototype',
-      summary: 'Graduation project backed by a 50,000 TL grant. Three rovers drive straight side-by-side under an overhead camera and hanging QR boards, reach consensus at 10 cm, and execute two 90° right turns together.'
+      summary: 'Graduation project backed by a 50,000 TL grant. A Raspberry Pi-based lead rover with an onboard camera reads suspended QR boards and directs the other two rovers; at 10 cm from the QR boards, all three simultaneously execute two 90° right turns.'
     },
     de: {
       status: 'Abschlussarbeit · 50.000 TL',
       tag: 'TÜBİTAK 2209-A · 3 Rover',
       title: 'ArUco-gestützter Prototyp einer Testplattform für Multi-Roboter-Abdeckung und Aufgabenverteilung',
-      summary: 'Mit 50.000 TL gefördertes Abschlussprojekt: Drei Rover fahren nebeneinander bis 10 cm vor die QR-Tafeln, stimmen sich ab und biegen zweimal gleichzeitig um 90° nach rechts ab.'
+      summary: 'Mit 50.000 TL gefördertes Abschlussprojekt: Ein Haupt-Rover mit Raspberry Pi und Bordkamera liest hängende QR-Tafeln und steuert zwei weitere Rover; 10 cm vor den QR-Tafeln biegen alle drei gleichzeitig zweimal um 90° nach rechts ab.'
     }
   },
   {
@@ -53,22 +53,22 @@ export const HOME_INDEX = [
     badgeClass: 'badge-slate',
     atelierUrl: 'atelier.html?project=omenspace',
     tr: {
-      status: 'Açık Kaynak · v2.8.2',
+      status: 'Açık Kaynak · Ekip',
       tag: 'Rust · GTK4 · C DKMS',
       title: 'OMEN Space — HP Dizüstü Bilgisayarlar İçin Linux Kontrol Uygulaması',
-      summary: 'HP OMEN ve Victus modellerinde fan devri, performans profili ve klavye RGB ayarlarını yöneten açık kaynaklı Linux aracı. Geliştirme süreci omenspace organizasyonu altında sürüyor.'
+      summary: 'Kişisel bir projeden çıkarılarak github.com/omenspace altında GitHub organizasyonu hâline getirilen kontrol merkezi; fan devri, performans profili ve klavye RGB yönetimini artık bir ekiple birlikte sürdürüyor.'
     },
     en: {
-      status: 'Open Source · v2.8.2',
+      status: 'Open Source · Team',
       tag: 'Rust · GTK4 · C DKMS',
       title: 'OMEN Space — Linux Hardware Control Utility for HP Laptops',
-      summary: 'Open-source Linux fan curve, power profile, and keyboard RGB control app for HP OMEN and Victus laptops, maintained collaboratively under the omenspace GitHub organization.'
+      summary: 'Evolved from a personal project into a team-maintained GitHub organization at github.com/omenspace for managing fan curves, power profiles, and keyboard RGB on HP laptops.'
     },
     de: {
-      status: 'Open Source · v2.8.2',
+      status: 'Open Source · Team',
       tag: 'Rust · GTK4 · C DKMS',
       title: 'OMEN Space — Linux-Steuerungstool für HP-Notebooks',
-      summary: 'Open-Source-Tool zur Steuerung von Lüftern, Leistungsprofilen und Tastatur-RGB auf HP OMEN/Victus unter Linux, gepflegt unter github.com/omenspace.'
+      summary: 'Vom persönlichen Projekt zur Team-Organisation unter github.com/omenspace gewachsen: Steuerung von Lüftern, Leistungsprofilen und Tastatur-RGB auf HP-Notebooks unter Linux.'
     }
   },
   {
@@ -114,11 +114,11 @@ export const FLAGSHIP_PROJECTS = {
       shortTitle: 'RAAS · ArUco Platformu',
       status: 'Bitirme · 50.000 TL Destek',
       meta: 'TÜBİTAK 2209-A · 3 Mobil Robot',
-      desc: "Bitirme projesi kapsamında kurduğumuz ve 50.000 TL destek aldığımız çoklu robot test düzeneği. 2020 alüminyum profilden oluşan çerçevenin tepesinde bir kamera ve 4 adet askılı QR panel bulunuyor. Zemin üzerinde yan yana düz ilerleyen 3 robot QR panellere 10 cm kala duruyor; kendi aralarında haberleşerek aynı anda iki kez 90° sağa dönüp geri şeride geçiyor.",
+      desc: "Bitirme projesi kapsamında kurduğumuz ve 50.000 TL destek aldığımız çoklu robot test düzeneği. 2020 alüminyum çerçevede 4 adet askılı QR panel yer alıyor. Üzerinde Raspberry Pi ve kamera bulunan ana robot panelleri okuyarak yanındaki iki robotu yönlendiriyor; QR'a 10 cm kala aralarında anlaşıp aynı anda iki kez 90° sağa dönüyorlar.",
       specs: [
         ['Destek', '50.000 TL Üniversite / TÜBİTAK 2209-A'],
-        ['Konumlama', 'Tepe Kamerası · 4× Askılı QR / ArUco'],
-        ['Robot Sayısı', '3× Yan Yana Tekerlekli Mini Rover'],
+        ['Konumlama', 'Ana Cihazda Raspberry Pi + Kamera · 4× QR'],
+        ['Filo Yapısı', '1× Ana Cihaz (RPi) + 2× Yönlendirilen Robot'],
         ['Hareket Kuralı', 'Düz Git → QR 10 cm Anlaş → 2× Sağa 90°']
       ],
       benchDesc: "Üç robot yan yana düz bir hat üzerinde QR panellere ilerliyor. QR'a 10 cm kala sağ üstteki bilgi panelinde aralarındaki anlaşmayı görebilir, ardından tüm robotların aynı anda iki kez 90° sağa dönüşünü izleyebilirsiniz."
@@ -128,11 +128,11 @@ export const FLAGSHIP_PROJECTS = {
       shortTitle: 'RAAS · ArUco Arena',
       status: 'Thesis · 50,000 TL Grant',
       meta: 'TÜBİTAK 2209-A · 3 Mobile Robots',
-      desc: 'Multi-robot test platform built for my graduation project with a 50,000 TL grant. Under a 2020 aluminum gantry with an overhead camera and 4 suspended QR boards, three rovers drive straight side-by-side until 10 cm from the QR boards, exchange consensus messages, and simultaneously execute two 90° right turns.',
+      desc: 'Multi-robot test platform built for my graduation project with a 50,000 TL grant. Four QR boards hang on a 2020 aluminum frame. The lead rover carrying a Raspberry Pi and onboard camera reads the panels and directs the two adjacent rovers; at 10 cm from the QR boards, they reach consensus and simultaneously execute two 90° right turns.',
       specs: [
         ['Funding', '50,000 TL University / TÜBİTAK 2209-A'],
-        ['Localization', 'Overhead Camera · 4× Suspended QR Boards'],
-        ['Fleet', '3× Side-by-Side Differential Rovers'],
+        ['Localization', 'Onboard Raspberry Pi + Camera · 4× QR'],
+        ['Fleet', '1× Lead Unit (RPi) + 2× Guided Rovers'],
         ['Maneuver', 'Straight → Agree at 10 cm → 2× Right 90°']
       ],
       benchDesc: 'Watch all 3 rovers drive straight side-by-side toward the suspended QR boards, inspect the top-right consensus HUD at 10 cm, and observe all 3 executing two 90° right turns together.'
@@ -142,11 +142,11 @@ export const FLAGSHIP_PROJECTS = {
       shortTitle: 'RAAS · ArUco-Plattform',
       status: 'Abschlussarbeit · 50.000 TL',
       meta: 'TÜBİTAK 2209-A · 3 Mobile Roboter',
-      desc: 'Mit 50.000 TL gefördertes Abschlussprojekt: Unter einem 2020er-Alu-Portal mit Deckenkamera und 4 hängenden QR-Tafeln fahren drei Rover nebeneinander geradeaus bis 10 cm vor die QR-Tafeln, verständigen sich und biegen gemeinsam zweimal um 90° nach rechts ab.',
+      desc: 'Mit 50.000 TL gefördertes Abschlussprojekt: An einem 2020er-Alurahmen hängen 4 QR-Tafeln. Der mittlere Haupt-Rover mit Raspberry Pi und Bordkamera liest die Tafeln und steuert die beiden anderen Rover; bei 10 cm Abstand verständigen sie sich und biegen gleichzeitig zweimal um 90° nach rechts ab.',
       specs: [
         ['Förderung', '50.000 TL Universität / TÜBİTAK 2209-A'],
-        ['Ortung', 'Deckenkamera · 4× QR-Referenztafeln'],
-        ['Roboter', '3× Nebeneinander fahrende Mini-Rover'],
+        ['Ortung', 'Raspberry Pi + Bordkamera · 4× QR'],
+        ['Flotte', '1× Hauptgerät (RPi) + 2× Gesteuerte Rover'],
         ['Ablauf', 'Geradeaus → 10 cm Abgleich → 2× Rechts 90°']
       ],
       benchDesc: 'Alle 3 Rover fahren nebeneinander geradeaus bis 10 cm vor die QR-Wand, stimmen sich im Fenster oben rechts ab und führen beide 90°-Rechtskurven gleichzeitig aus.'
@@ -213,7 +213,8 @@ export const FLAGSHIP_PROJECTS = {
     cat: 'software',
     badgeClass: 'badge-slate',
     links: [
-      { key: 'openSite', url: 'https://omenspace.github.io', primary: true },
+      { key: 'openOrg', url: 'https://github.com/omenspace', primary: true },
+      { key: 'openSite', url: 'https://omenspace.github.io' },
       { key: 'openRepo', url: 'https://github.com/omenspace/omen-space' },
       { key: 'openAtelier', url: 'atelier.html?project=omenspace' }
     ],
@@ -222,13 +223,13 @@ export const FLAGSHIP_PROJECTS = {
       { src: 'assets/img/omenspace-perf.png', key: 'tabUi', contain: true }
     ],
     tr: {
-      title: 'OMEN Space v2.8.2 — HP Laptoplar İçin Linux Kontrol Merkezi',
+      title: 'OMEN Space v2.8.2 — GitHub Organizasyonu & Ekip Projesi',
       shortTitle: 'OMEN Space v2.8.2',
-      status: 'Açık Kaynak · omenspace',
+      status: 'GitHub Organizasyonu · Ekip',
       meta: 'Rust · GTK4 · C DKMS · 107 Kart',
-      desc: "HP OMEN, Victus ve Transcend dizüstü bilgisayarlarda Linux altında fan devri, performans profili ve klavye RGB aydınlatmasını yönetmek için geliştirdiğim açık kaynaklı uygulama. Arka planda küçük bir Rust D-Bus servisi, GTK4 arayüzü ve C çekirdek modülleri çalışıyor; geliştirme süreci omenspace organizasyonu altında sürüyor.",
+      desc: "HP OMEN, Victus ve Transcend dizüstü bilgisayarlarda Linux altında fan devri, performans profili ve klavye RGB aydınlatmasını yöneten kontrol merkezi. Başlangıçta kişisel bir çalışma olarak doğan OMEN Space, https://github.com/omenspace altında bir GitHub organizasyonu hâline getirildi ve artık Rust D-Bus servisi, GTK4 arayüzü ile C DKMS çekirdek sürücüleriyle bir ekip tarafından sürdürülüyor.",
       specs: [
-        ['Sürüm & Depo', 'v2.8.2 · github.com/omenspace'],
+        ['Organizasyon', 'github.com/omenspace (Ekip Projesi)'],
         ['Kart Desteği', '107 Model · 94 Doğrulanmış Kart'],
         ['Yapı', '~3 MB Rust D-Bus · GTK4 + Libadwaita'],
         ['Sürücüler', 'hp-wmi (çift PWM) · hp-omen-extra']
@@ -236,13 +237,13 @@ export const FLAGSHIP_PROJECTS = {
       benchDesc: 'Eco, Balanced ve Performance profillerini, fan hızlarını ve klavye RGB rengini değiştirip 3D dizüstü bilgisayardaki tepkisini inceleyebilirsiniz.'
     },
     en: {
-      title: 'OMEN Space v2.8.2 — Linux Control App for HP Laptops',
+      title: 'OMEN Space v2.8.2 — GitHub Organization & Team Project',
       shortTitle: 'OMEN Space v2.8.2',
-      status: 'Open Source · omenspace',
+      status: 'GitHub Organization · Team',
       meta: 'Rust · GTK4 · C DKMS · 107 Boards',
-      desc: 'Open-source Linux fan curve, power profile, and keyboard RGB control app for HP OMEN, Victus, and Transcend laptops. Powered by a lightweight Rust D-Bus daemon, GTK4 frontend, and DKMS kernel drivers under github.com/omenspace.',
+      desc: 'Linux fan curve, power profile, and keyboard RGB control center for HP OMEN, Victus, and Transcend laptops. Originally started as a personal project, OMEN Space has become a GitHub organization under https://github.com/omenspace and is now actively maintained by a team with a Rust D-Bus daemon, GTK4 UI, and DKMS kernel drivers.',
       specs: [
-        ['Release & Repo', 'v2.8.2 · github.com/omenspace'],
+        ['Organization', 'github.com/omenspace (Team Project)'],
         ['Hardware DB', '107 Models · 94 Verified Boards'],
         ['Stack', '~3 MB Rust D-Bus · GTK4 + Libadwaita'],
         ['Kernel Drivers', 'hp-wmi (dual PWM) · hp-omen-extra']
@@ -250,13 +251,13 @@ export const FLAGSHIP_PROJECTS = {
       benchDesc: 'Switch Eco / Balanced / Performance profiles, fan speeds, and 4-zone RGB backlight colors directly on the 3D HP OMEN 16 laptop.'
     },
     de: {
-      title: 'OMEN Space v2.8.2 — Linux-Kontrollzentrum für HP-Notebooks',
+      title: 'OMEN Space v2.8.2 — GitHub-Organisation & Teamprojekt',
       shortTitle: 'OMEN Space v2.8.2',
-      status: 'Open Source · omenspace',
+      status: 'GitHub-Organisation · Team',
       meta: 'Rust · GTK4 · C DKMS · 107 Boards',
-      desc: 'Open-Source-Tool zur Steuerung von Lüfterkurven, Leistungsprofilen und Tastatur-RGB auf HP OMEN/Victus/Transcend unter Linux mit Rust-D-Bus-Daemon, GTK4-GUI und DKMS-Modulen unter github.com/omenspace.',
+      desc: 'Linux-Kontrollzentrum für Lüfterkurven, Leistungsprofile und Tastatur-RGB auf HP OMEN, Victus und Transcend. Aus einem persönlichen Projekt entstanden, wird OMEN Space inzwischen unter https://github.com/omenspace als GitHub-Organisation gemeinsam von einem Team mit Rust-D-Bus-Daemon, GTK4-GUI und DKMS-Treibern gepflegt.',
       specs: [
-        ['Version & Repo', 'v2.8.2 · github.com/omenspace'],
+        ['Organisation', 'github.com/omenspace (Teamprojekt)'],
         ['Datenbank', '107 Modelle · 94 Verifiziert'],
         ['Technik', '~3 MB Rust D-Bus · GTK4 + Libadwaita'],
         ['Treiber', 'hp-wmi (Dual-PWM) · hp-omen-extra']
@@ -370,7 +371,23 @@ export const I18N = {
     navProjects: 'Projeler',
     navAtelier: 'Mockup Atölyesi',
     kickerHome: 'Burdur MAKÜ · Elektrik-Elektronik Mühendisliği',
-    heroTitle: '<span class="line-mask"><span class="line-inner">Gömülü donanım,</span></span><span class="line-mask"><span class="line-inner">robotik ve <span class="accent-word">Linux</span></span></span><span class="line-mask"><span class="line-inner">sistem araçları.</span></span>',
+    heroPill: 'Yunus Emre Yılmaz · MAKÜ Elektrik-Elektronik Mühendisliği',
+    heroTitle: '<span class="line-mask"><span class="line-inner">Gömülü Donanım,</span></span><span class="line-mask"><span class="line-inner"><span class="grad-word">IoT</span> ve OEM Çözümleri.</span></span>',
+    heroSubLead: 'Güç elektroniği kartları, Raspberry Pi tabanlı çoklu robot sistemleri, TEKNOFEST İDA ve açık kaynak Linux çekirdek araçları üzerine çalışan mühendislik öğrencisiyim.',
+    bentoOmenBadge: 'GitHub Organizasyonu · Ekip',
+    bentoOmenTitle: 'OMEN Space — Artık Bir Ekip Projesi',
+    bentoOmenDesc: "Kişisel bir projeden çıkarılarak GitHub'da omenspace organizasyonu hâline getirilen ve artık bir ekip tarafından sürdürülüyor olan kontrol merkezi; HP OMEN, Victus ve Transcend dizüstü bilgisayarlar için Rust D-Bus servisi, GTK4 arayüz ve DKMS çekirdek sürücüleriyle geliştiriliyor.",
+    bentoRaasBadge: '50.000 TL Destek',
+    bentoRaasTitle: 'ArUco Görsel Konumlama Destekli, Çoklu Mobil Robot Kapsama ve Görev Paylaşımı Test Platformu Prototipi',
+    bentoRaasDesc: '50.000 TL destekle geliştirilen bitirme projesinde kamera, tepedeki direkte değil ortadaki Raspberry Pi tabanlı ana robotta yer alır. Ana robot QR panelleri okuyup diğer iki robotu yönlendirir; 10 cm kala anlaşarak aynı anda iki kez 90° sağa dönerler.',
+    bentoIdaBadge: 'Bölümler Arası · TEKNOFEST İDA',
+    bentoIdaTitle: 'Automarine — Bölümler Arası TEKNOFEST İDA',
+    bentoIdaDesc: 'Farklı bölümlerden ekip arkadaşlarıyla TEKNOFEST İDA yarışması için geliştirdiğimiz insansız deniz aracı. Araç içinde 85×65 mm özel 6S PDB güç dağıtım kartı ve çift DEGZ Mitras itici kontrolü bulunur.',
+    bentoDroneBadge: 'TÜBİTAK Şartlı Kabul',
+    bentoDroneTitle: 'ESP32 Mikro-Drone Çalışması',
+    bentoDroneDesc: "ESP32 tabanlı hafif quadcopter denemesi. TÜBİTAK'tan şartlı kabul aldık ancak teknik şartlar nedeniyle projeyi o aşamada sonlandırdık.",
+    bentoLinksTitle: 'Ekip & Bağlantılar',
+    bentoNoteHtml: '<b>Çalışma Şekli:</b> Yazılım tarafında geliştirme hızını artırmak için yapay zekâ araçlarından aktif olarak yararlanıyor; PCB tasarımı, kablolama ve gerçek donanım testlerini bizzat yürütüyorum.',
     bio1: 'Burdur Mehmet Akif Ersoy Üniversitesi Elektrik-Elektronik Mühendisliği öğrencisiyim. Güç dağıtım kartları, çoklu mobil robotlar ve Linux çekirdek araçları üzerine çalışıyorum.',
     bio2: "Bitirme projem olan <b>ArUco Görsel Konumlama Destekli, Çoklu Mobil Robot Kapsama ve Görev Paylaşımı Test Platformu Prototipi</b> için <b>50.000 TL</b> destek aldık. Bölümler arası katıldığımız <b>TEKNOFEST İDA (Automarine)</b> yarışmasında araç elektroniğini üstleniyor, açık kaynakta ise <b>omenspace</b> organizasyonu altında <b>OMEN Space v2.8.2</b>'yi geliştiriyorum.",
     ctaProjects: 'Projeleri Gör',
@@ -433,6 +450,7 @@ export const I18N = {
     zoomHint: 'Büyütmek için tıklayın',
     openAtelier: '3D Mockup Atölyesinde Aç',
     inspectPcbBtn: "6S PDB'yi İçinden Çıkar",
+    openOrg: 'GitHub Organizasyonu',
     openSite: 'Web Sitesi',
     openRepo: 'GitHub Deposu',
     viewRepo: 'GitHub',
@@ -459,12 +477,12 @@ export const I18N = {
     raasHudPlanShift: 'Faz 4/5 · Yan şeride eşzamanlı kayış',
     raasHudPlanTurn2: 'Faz 5/5 · 3 robot aynı anda tekrar 90° sağa dönüyor',
     raasHudPlanReturn: 'Dönüş · 3 robot yan yana başlangıca dönüyor',
-    raasMsg1Pre: 'Düz hat takibi aktif · Hedef QR panel',
-    raasMsg2Pre: 'Yan hizalama kilitli · Mesafe okunuyor',
-    raasMsg3Pre: 'Senkron hız sabit · Engel yok',
-    raasMsg1Neg: "QR'a uzaklık 10 cm ölçüldü — durdum.",
-    raasMsg2Neg: '10 cm doğrulandı · Aynı anda sağa 90° dönelim.',
-    raasMsg3Neg: 'Anlaşıldı · Ardından tekrar sağa 90° (3/3 hazır).'
+    raasMsg1Pre: 'Kamera QR panelleri okuyor · Düz rota veriliyor',
+    raasMsg2Pre: 'Ana cihazdan hız komutu alındı · Hizalı',
+    raasMsg3Pre: 'Senkron takip aktif · Hizalı',
+    raasMsg1Neg: "Kamera QR'a uzaklığı 10 cm okudu — duruldu, sağa 90° komutu gönderildi.",
+    raasMsg2Neg: 'Onaylandı · 90° sağa ve tekrar 90° sağa dönüşe hazır.',
+    raasMsg3Neg: 'Onaylandı · 3/3 robot aynı anda sağa dönüyor.'
   },
   en: {
     skip: 'Skip to content',
@@ -473,7 +491,23 @@ export const I18N = {
     navProjects: 'Projects',
     navAtelier: 'Mockup Atelier',
     kickerHome: 'Burdur MAKÜ · Electrical & Electronics Engineering',
-    heroTitle: '<span class="line-mask"><span class="line-inner">Embedded hardware,</span></span><span class="line-mask"><span class="line-inner">robotics, and <span class="accent-word">Linux</span></span></span><span class="line-mask"><span class="line-inner">system tools.</span></span>',
+    heroPill: 'Yunus Emre Yılmaz · MAKÜ Electrical & Electronics Engineering',
+    heroTitle: '<span class="line-mask"><span class="line-inner">Embedded Hardware,</span></span><span class="line-mask"><span class="line-inner"><span class="grad-word">IoT</span> &amp; OEM Solutions.</span></span>',
+    heroSubLead: 'Engineering undergraduate working on power electronics PCBs, Raspberry Pi-based multi-robot systems, TEKNOFEST USV, and open-source Linux kernel utilities.',
+    bentoOmenBadge: 'GitHub Organization · Team',
+    bentoOmenTitle: 'OMEN Space — Now a Team Project',
+    bentoOmenDesc: 'Evolved from a personal project into a GitHub organization under github.com/omenspace, OMEN Space is now maintained collaboratively by a team—featuring a Rust D-Bus daemon, GTK4 interface, and DKMS kernel drivers for HP OMEN, Victus, and Transcend laptops.',
+    bentoRaasBadge: '50,000 TL Grant',
+    bentoRaasTitle: 'ArUco Vision-Assisted Multi-Mobile Robot Coverage and Task Allocation Test Platform Prototype',
+    bentoRaasDesc: 'In this 50,000 TL grant thesis project, the camera sits on the central Raspberry Pi lead rover rather than an overhead mast. It reads QR boards to direct the other two rovers; at 10 cm they reach consensus and simultaneously execute two 90° right turns.',
+    bentoIdaBadge: 'Inter-Departmental · TEKNOFEST USV',
+    bentoIdaTitle: 'Automarine — Inter-Departmental TEKNOFEST USV',
+    bentoIdaDesc: 'Unmanned surface vehicle built with teammates across departments for the TEKNOFEST USV competition, integrating a custom 85×65 mm 6S PDB and dual DEGZ Mitras thruster control.',
+    bentoDroneBadge: 'TÜBİTAK Conditional',
+    bentoDroneTitle: 'ESP32 Micro-Drone Study',
+    bentoDroneDesc: 'Lightweight ESP32-based quadcopter prototype. We received conditional acceptance from TÜBİTAK, then concluded the project at that stage due to technical constraints.',
+    bentoLinksTitle: 'Team & Links',
+    bentoNoteHtml: '<b>Workflow:</b> I actively use AI tools to accelerate software development, while personally handling PCB design, wiring, and physical hardware testing.',
     bio1: 'Electrical & Electronics Engineering undergraduate at Burdur Mehmet Akif Ersoy University. I design power distribution PCBs, multi-mobile robot testbeds, and Linux kernel tools.',
     bio2: 'Our graduation project—<b>ArUco Vision-Assisted Multi-Mobile Robot Coverage and Task Allocation Test Platform Prototype</b>—received a <b>50,000 TL</b> grant. I lead vehicle electronics for our inter-departmental <b>TEKNOFEST Automarine USV</b> entry and maintain <b>OMEN Space v2.8.2</b> under <b>omenspace</b>.',
     ctaProjects: 'See Projects',
@@ -535,6 +569,7 @@ export const I18N = {
     zoomHint: 'Click to zoom',
     openAtelier: 'Open in 3D Atelier',
     inspectPcbBtn: 'Extract 6S PDB Inside',
+    openOrg: 'GitHub Organization',
     openSite: 'Website',
     openRepo: 'GitHub Repo',
     viewRepo: 'GitHub',
@@ -559,12 +594,12 @@ export const I18N = {
     raasHudPlanShift: 'Phase 4/5 · Synchronized lateral lane shift',
     raasHudPlanTurn2: 'Phase 5/5 · All 3 turning right 90° again',
     raasHudPlanReturn: 'Return · 3 rovers returning to start line',
-    raasMsg1Pre: 'Straight tracking active · Target QR wall',
-    raasMsg2Pre: 'Side alignment locked · Reading distance',
-    raasMsg3Pre: 'Matched speed · Path clear',
-    raasMsg1Neg: 'Distance to QR is 10 cm — stopped.',
-    raasMsg2Neg: '10 cm confirmed · Let us turn right 90°.',
-    raasMsg3Neg: 'Agreed · Then turn right 90° again (3/3 ready).'
+    raasMsg1Pre: 'Camera reading QR boards · Sending straight heading',
+    raasMsg2Pre: 'Speed command received from main unit · Aligned',
+    raasMsg3Pre: 'Synchronized tracking active · Aligned',
+    raasMsg1Neg: 'Camera read 10 cm to QR — stopped, sent 90° right command.',
+    raasMsg2Neg: 'Confirmed · Ready for 90° right and second 90° right turn.',
+    raasMsg3Neg: 'Confirmed · 3/3 rovers turning right together.'
   },
   de: {
     skip: 'Zum Inhalt',
@@ -573,7 +608,23 @@ export const I18N = {
     navProjects: 'Projekte',
     navAtelier: '3D-Labor',
     kickerHome: 'Burdur MAKÜ · Elektrotechnik',
-    heroTitle: '<span class="line-mask"><span class="line-inner">Embedded Hardware,</span></span><span class="line-mask"><span class="line-inner">Robotik und <span class="accent-word">Linux</span>-</span></span><span class="line-mask"><span class="line-inner">Systemwerkzeuge.</span></span>',
+    heroPill: 'Yunus Emre Yılmaz · MAKÜ Elektrotechnik',
+    heroTitle: '<span class="line-mask"><span class="line-inner">Embedded Hardware,</span></span><span class="line-mask"><span class="line-inner"><span class="grad-word">IoT</span> &amp; OEM-Lösungen.</span></span>',
+    heroSubLead: 'Elektrotechnik-Student mit Fokus auf Leistungselektronik-Platinen, Raspberry-Pi-basierte Multi-Robotik-Systeme, TEKNOFEST USV und Open-Source-Linux-Kernelwerkzeuge.',
+    bentoOmenBadge: 'GitHub-Organisation · Team',
+    bentoOmenTitle: 'OMEN Space — Jetzt ein Teamprojekt',
+    bentoOmenDesc: 'Aus einem persönlichen Projekt zu einer GitHub-Organisation unter github.com/omenspace gewachsen, wird OMEN Space nun gemeinsam von einem Team gepflegt – mit Rust-D-Bus-Dienst, GTK4-Oberfläche und DKMS-Kernel-Treibern für HP OMEN, Victus und Transcend.',
+    bentoRaasBadge: '50.000 TL Förderung',
+    bentoRaasTitle: 'ArUco-gestützter Prototyp einer Testplattform für Multi-Roboter-Abdeckung und Aufgabenverteilung',
+    bentoRaasDesc: 'Im mit 50.000 TL geförderten Abschlussprojekt sitzt die Kamera nicht am Mast, sondern auf dem mittleren Raspberry-Pi-Haupt-Rover. Er liest QR-Tafeln und steuert die beiden anderen Rover; bei 10 cm einigen sie sich und biegen gemeinsam zweimal um 90° nach rechts ab.',
+    bentoIdaBadge: 'Fakultätsübergreifend · TEKNOFEST USV',
+    bentoIdaTitle: 'Automarine — Fakultätsübergreifendes TEKNOFEST-USV',
+    bentoIdaDesc: 'Gemeinsam mit Kommilitonen aus verschiedenen Fachbereichen für den TEKNOFEST-USV-Wettbewerb entwickeltes unbemanntes Boot mit eigener 85×65 mm 6S-PDB-Platine und doppelter DEGZ-Mitras-Antriebssteuerung.',
+    bentoDroneBadge: 'TÜBİTAK Bedingt',
+    bentoDroneTitle: 'ESP32-Mikro-Drohnen-Studie',
+    bentoDroneDesc: 'Leichter ESP32-basierter Quadcopter-Versuch. Nach bedingter TÜBİTAK-Zusage aus technischen Gründen in dieser Phase beendet.',
+    bentoLinksTitle: 'Team & Links',
+    bentoNoteHtml: '<b>Arbeitsweise:</b> Auf der Softwareseite nutze ich aktiv KI-Werkzeuge zur Beschleunigung; Platinenlayout, Verkabelung und echte Hardwaretests führe ich selbst durch.',
     bio1: 'Elektrotechnik-Student an der Universität Burdur Mehmet Akif Ersoy mit Fokus auf Stromverteilerplatinen, Multi-Roboter-Systeme und Linux-Kernelwerkzeuge.',
     bio2: 'Für unsere Abschlussarbeit <b>RAAS (ArUco-Multi-Roboter-Testplattform)</b> erhielten wir <b>50.000 TL</b> Förderung. Im fakultätsübergreifenden <b>TEKNOFEST-Automarine-USV-Team</b> verantworte ich die Fahrzeugelektronik und entwickle unter <b>omenspace</b> <b>OMEN Space v2.8.2</b>.',
     ctaProjects: 'Projekte ansehen',
@@ -635,6 +686,7 @@ export const I18N = {
     zoomHint: 'Zum Vergrößern klicken',
     openAtelier: 'Im 3D-Labor öffnen',
     inspectPcbBtn: '6S PDB herausfahren',
+    openOrg: 'GitHub-Organisation',
     openSite: 'Webseite',
     openRepo: 'GitHub-Repo',
     viewRepo: 'GitHub',
@@ -659,11 +711,11 @@ export const I18N = {
     raasHudPlanShift: 'Phase 4/5 · Synchroner Spurwechsel',
     raasHudPlanTurn2: 'Phase 5/5 · Alle 3 biegen erneut 90° rechts ab',
     raasHudPlanReturn: 'Rückfahrt · 3 Rover kehren zum Start zurück',
-    raasMsg1Pre: 'Geradeausfahrt aktiv · Ziel QR-Wand',
-    raasMsg2Pre: 'Seitenabstand synchron · Distanzmessung',
-    raasMsg3Pre: 'Konstante Fahrt · Bahn frei',
-    raasMsg1Neg: 'Abstand zur QR-Wand 10 cm — gestoppt.',
-    raasMsg2Neg: '10 cm bestätigt · Jetzt 90° rechts drehen.',
-    raasMsg3Neg: 'Einverstanden · Danach erneut 90° rechts (3/3).'
+    raasMsg1Pre: 'Kamera liest QR-Tafeln · Gerader Kurs vorgegeben',
+    raasMsg2Pre: 'Geschwindigkeitsbefehl vom Hauptgerät erhalten · Ausgerichtet',
+    raasMsg3Pre: 'Synchrone Verfolgung aktiv · Ausgerichtet',
+    raasMsg1Neg: 'Kamera misst 10 cm zum QR — gestoppt, 90°-Rechtsbefehl gesendet.',
+    raasMsg2Neg: 'Bestätigt · Bereit für zweimal 90° rechts.',
+    raasMsg3Neg: 'Bestätigt · 3/3 Rover biegen gemeinsam rechts ab.'
   }
 };

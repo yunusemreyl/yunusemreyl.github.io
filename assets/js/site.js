@@ -247,6 +247,20 @@ export function initSiteChrome(onLangChange) {
     }
   });
 
+  // Bento card pointer sheen tracking
+  if (!reduce) {
+    document.querySelectorAll('.bento-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty('--mx', `${x.toFixed(1)}%`);
+        card.style.setProperty('--my', `${y.toFixed(1)}%`);
+      });
+    });
+  }
+
   refreshScrollAnimations(document);
   return () => lang;
 }

@@ -50,13 +50,13 @@ function updateRaasHud(tel) {
 
   const lines = isConsensus
     ? [
-        { id: 'R1', text: dict.raasMsg1Neg, active: tel.phase === 'negotiate' ? tel.stepIndex === 0 : false },
-        { id: 'R2', text: dict.raasMsg2Neg, active: tel.phase === 'negotiate' ? tel.stepIndex === 1 : (tel.phase === 'turn1' || tel.phase === 'shift') },
+        { id: 'RPi', text: dict.raasMsg1Neg, active: tel.phase === 'negotiate' ? tel.stepIndex === 0 : false },
+        { id: 'R1', text: dict.raasMsg2Neg, active: tel.phase === 'negotiate' ? tel.stepIndex === 1 : (tel.phase === 'turn1' || tel.phase === 'shift') },
         { id: 'R3', text: dict.raasMsg3Neg, active: tel.phase === 'negotiate' ? tel.stepIndex === 2 : tel.phase === 'turn2' }
       ]
     : [
-        { id: 'R1', text: dict.raasMsg1Pre, active: tel.stepIndex === 0 },
-        { id: 'R2', text: dict.raasMsg2Pre, active: tel.stepIndex === 1 },
+        { id: 'RPi', text: dict.raasMsg1Pre, active: tel.stepIndex === 0 },
+        { id: 'R1', text: dict.raasMsg2Pre, active: tel.stepIndex === 1 },
         { id: 'R3', text: dict.raasMsg3Pre, active: tel.stepIndex === 2 }
       ];
 
