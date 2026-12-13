@@ -39,9 +39,112 @@ export function closeLightbox() {
   document.body.style.overflow = '';
 }
 
+export function refreshIcons() {
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+}
+
+export function refreshScrollAnimations(scope = document) {
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gsap = window.gsap;
+  if (!gsap || reduce) return;
+
+  if (window.ScrollTrigger) {
+    gsap.registerPlugin(window.ScrollTrigger);
+  }
+
+  const heroItems = scope.querySelectorAll('[data-hero-anim]');
+  if (heroItems.length) {
+    gsap.fromTo(
+      heroItems,
+      { y: 20, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.72, stagger: 0.08, ease: 'power3.out', clearProps: 'transform' }
+    );
+  }
+
+  const revealItems = Array.from(scope.querySelectorAll('[data-reveal]')).filter(
+    (el) => !el.dataset.gsapDone
+  );
+
+  if (revealItems.length) {
+    if (window.ScrollTrigger) {
+      revealItems.forEach((el) => {
+        el.dataset.gsapDone = '1';
+        const delaySec = Number(el.dataset.delay || 0) / 1000;
+        gsap.fromTo(
+          el,
+          { y: 18, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            delay: delaySec,
+            ease: 'power2.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 92%',
+              once: true
+            }
+          }
+        );
+      });
+    } else {
+      gsap.fromTo(
+        revealItems,
+        { y: 16, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.55, stagger: 0.06, ease: 'power2.out', clearProps: 'transform' }
+      );
+    }
+  }
+
+  const rules = scope.querySelectorAll('.rule-draw');
+  if (rules.length && window.ScrollTrigger) {
+    rules.forEach((r) => {
+      if (r.dataset.gsapDone) return;
+      r.dataset.gsapDone = '1';
+      gsap.fromTo(
+        r,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          duration: 0.85,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: r, start: 'top 94%', once: true }
+        }
+      );
+    });
+  }
+}
+
 export function initSiteChrome(onLangChange) {
   let lang = getSavedLang();
   applyTranslations(lang);
+  refreshIcons();
+
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gsap = window.gsap;
+
+  // Lenis inertial smooth scroll synced with GSAP ScrollTrigger
+  if (window.Lenis && !reduce) {
+    const lenis = new window.Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true
+    });
+    if (gsap && window.ScrollTrigger) {
+      lenis.on('scroll', window.ScrollTrigger.update);
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      const raf = (time) => {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      };
+      requestAnimationFrame(raf);
+    }
+  }
 
   // Reading progress hairline
   const bar = document.getElementById('scrollProgress');
@@ -87,29 +190,12 @@ export function initSiteChrome(onLangChange) {
       localStorage.setItem('yey-lang', lang);
       syncLangButtons(lang);
       applyTranslations(lang);
+      refreshIcons();
       if (onLangChange) onLangChange(lang);
     });
   });
 
-  // Staggered intersection reveals
-  const reveals = document.querySelectorAll('[data-reveal]');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const delay = entry.target.dataset.delay || '0';
-          entry.target.style.transitionDelay = `${delay}ms`;
-          entry.target.classList.add('in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-    reveals.forEach((el) => io.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add('in'));
-  }
-
-  // Lightbox bindings
+  // Lightbox bindings (present on projects & atelier)
   const box = document.getElementById('lightbox');
   const closeBtn = document.getElementById('lightboxClose');
   if (box) {
@@ -129,5 +215,6 @@ export function initSiteChrome(onLangChange) {
     }
   });
 
+  refreshScrollAnimations(document);
   return () => lang;
 }

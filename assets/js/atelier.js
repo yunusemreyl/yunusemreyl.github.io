@@ -1,16 +1,18 @@
 import { FLAGSHIP_PROJECTS, I18N } from './data.js';
-import { initSiteChrome } from './site.js';
+import { initSiteChrome, refreshIcons } from './site.js';
 import { HardwareViewer3D } from './viewer3d.js';
 import { createMockupController } from './mockups.js';
 
 const params = new URLSearchParams(window.location.search);
-const initProj = FLAGSHIP_PROJECTS[params.get('project')] ? params.get('project') : 'automarine';
+const initProj = FLAGSHIP_PROJECTS[params.get('project')] ? params.get('project') : 'raas';
 const initInspectPcb = params.get('inspect') === 'pcb' && initProj === 'automarine';
+const initRaasPhase = initProj === 'raas' ? params.get('phase') : null;
 
 let currentLang = 'tr';
 let currentProject = initProj;
 let currentBenchTab = 'sim';
 let pcbExtracted = initInspectPcb;
+let lastRaasHudKey = '';
 
 const stageEl = document.getElementById('viewerStage');
 const hotspotLayerEl = document.getElementById('hotspotLayer');
@@ -21,16 +23,85 @@ const galleryPaneEl = document.getElementById('galleryPane');
 const extractBtn = document.getElementById('extractPcbBtn');
 const pcbQuickWrap = document.getElementById('pcbQuickWrap');
 
-let lastSpot = null;
-const viewer = new HardwareViewer3D(stageEl, hotspotLayerEl, (spot) => {
-  lastSpot = spot;
-  if (!spot) return;
-  const loc = spot[currentLang] || spot.tr;
-  if (hotspotTitleEl) hotspotTitleEl.textContent = `${spot.id}. ${loc.title}`;
-  if (hotspotDescEl) hotspotDescEl.textContent = loc.desc;
-});
+const raasHudEl = document.getElementById('raasCommsHud');
+const raasHudTitleEl = document.getElementById('raasHudTitle');
+const raasDistChipEl = document.getElementById('raasDistChip');
+const raasHudLinesEl = document.getElementById('raasHudLines');
+const raasHudPlanEl = document.getElementById('raasHudPlan');
 
-const mockupCtrl = createMockupController(simPaneEl, (projKey, st) => {
+function updateRaasHud(tel) {
+  if (!raasHudEl) return;
+  const visible = currentProject === 'raas';
+  raasHudEl.hidden = !visible;
+  if (!visible || !tel) return;
+
+  const dict = I18N[currentLang] || I18N.tr;
+  const isConsensus = tel.phase !== 'approach';
+  const hudKey = `${currentLang}|${tel.phase}|${tel.distCm}|${tel.stepIndex}`;
+
+  if (raasHudTitleEl) raasHudTitleEl.textContent = dict.raasHudTitle;
+  if (raasDistChipEl) {
+    raasDistChipEl.textContent = `QR: ${tel.distCm} cm`;
+    raasDistChipEl.classList.toggle('is-10cm', tel.distCm <= 12);
+  }
+
+  if (hudKey === lastRaasHudKey) return;
+  lastRaasHudKey = hudKey;
+
+  const lines = isConsensus
+    ? [
+        { id: 'R1', text: dict.raasMsg1Neg, active: tel.phase === 'negotiate' ? tel.stepIndex === 0 : false },
+        { id: 'R2', text: dict.raasMsg2Neg, active: tel.phase === 'negotiate' ? tel.stepIndex === 1 : (tel.phase === 'turn1' || tel.phase === 'shift') },
+        { id: 'R3', text: dict.raasMsg3Neg, active: tel.phase === 'negotiate' ? tel.stepIndex === 2 : tel.phase === 'turn2' }
+      ]
+    : [
+        { id: 'R1', text: dict.raasMsg1Pre, active: tel.stepIndex === 0 },
+        { id: 'R2', text: dict.raasMsg2Pre, active: tel.stepIndex === 1 },
+        { id: 'R3', text: dict.raasMsg3Pre, active: tel.stepIndex === 2 }
+      ];
+
+  if (raasHudLinesEl) {
+    raasHudLinesEl.innerHTML = lines.map((ln) => `
+      <div class="raas-msg ${ln.active ? 'active' : ''}">
+        <span class="raas-msg-id">${ln.id}</span>
+        <span>${ln.text}</span>
+      </div>
+    `).join('');
+  }
+
+  if (raasHudPlanEl) {
+    const planText =
+      tel.phase === 'approach' ? dict.raasHudPlanApproach
+        : tel.phase === 'negotiate' ? dict.raasHudPlanNegotiate
+          : tel.phase === 'turn1' ? dict.raasHudPlanTurn1
+            : tel.phase === 'shift' ? dict.raasHudPlanShift
+              : tel.phase === 'turn2' ? dict.raasHudPlanTurn2
+                : dict.raasHudPlanReturn;
+    raasHudPlanEl.innerHTML = `<span>${planText}</span><span>${tel.headingDeg}°</span>`;
+  }
+}
+
+let lastSpot = null;
+let mockupCtrl = null;
+const viewer = new HardwareViewer3D(
+  stageEl,
+  hotspotLayerEl,
+  (spot) => {
+    lastSpot = spot;
+    if (!spot) return;
+    const loc = spot[currentLang] || spot.tr;
+    if (hotspotTitleEl) hotspotTitleEl.textContent = `${spot.id}. ${loc.title}`;
+    if (hotspotDescEl) hotspotDescEl.textContent = loc.desc;
+  },
+  (projKey, tel) => {
+    if (projKey === 'raas') {
+      updateRaasHud(tel);
+      if (mockupCtrl) mockupCtrl.updateRaasTelemetry(tel);
+    }
+  }
+);
+
+mockupCtrl = createMockupController(simPaneEl, (projKey, st) => {
   if (projKey === currentProject) {
     viewer.applyMockupState(st);
     if (projKey === 'automarine' && typeof st.pcbExtracted === 'boolean') {
@@ -53,7 +124,9 @@ function syncExtractButton() {
 function renderPills() {
   const wrap = document.getElementById('projectPills');
   if (!wrap) return;
-  wrap.innerHTML = Object.values(FLAGSHIP_PROJECTS).map((p) => {
+  const order = ['raas', 'automarine', 'omenspace'];
+  wrap.innerHTML = order.map((key) => {
+    const p = FLAGSHIP_PROJECTS[key];
     const t = p[currentLang] || p.tr;
     return `
       <button type="button" class="project-pill ${p.id === currentProject ? 'on' : ''}" data-at-proj="${p.id}">
@@ -101,17 +174,20 @@ function renderBench() {
   }
 
   syncExtractButton();
+  refreshIcons();
 }
 
 function selectProject(id, opts = {}) {
   if (!FLAGSHIP_PROJECTS[id]) return;
   currentProject = id;
   pcbExtracted = Boolean(opts.inspectPcb && id === 'automarine');
+  lastRaasHudKey = '';
 
   const url = new URL(window.location.href);
   url.searchParams.set('project', id);
   if (pcbExtracted) url.searchParams.set('inspect', 'pcb');
   else url.searchParams.delete('inspect');
+  if (id !== 'raas') url.searchParams.delete('phase');
   window.history.replaceState({}, '', url);
 
   const explodeRange = document.getElementById('explodeRange');
@@ -119,37 +195,49 @@ function selectProject(id, opts = {}) {
   if (explodeRange) explodeRange.value = '0';
   if (explodePct) explodePct.textContent = '0%';
 
+  if (raasHudEl) raasHudEl.hidden = id !== 'raas';
+
   renderPills();
   renderBench();
   viewer.setProject(id, { inspectPcb: pcbExtracted, instantCamera: opts.instantCamera !== false });
   mockupCtrl.setAutomarinePcbExtracted(pcbExtracted);
   mockupCtrl.setProject(id);
+  if (id === 'raas' && opts.raasPhase) {
+    mockupCtrl.setRaasJump(opts.raasPhase);
+  }
   syncExtractButton();
 }
 
 const getLang = initSiteChrome((nextLang) => {
   currentLang = nextLang;
+  lastRaasHudKey = '';
   renderPills();
   renderBench();
   mockupCtrl.setLang(currentLang);
+  if (currentProject === 'raas') {
+    updateRaasHud(mockupCtrl.getState('raas').telemetry);
+  }
   if (lastSpot && hotspotTitleEl && hotspotDescEl) {
     const loc = lastSpot[currentLang] || lastSpot.tr;
     hotspotTitleEl.textContent = `${lastSpot.id}. ${loc.title}`;
     hotspotDescEl.textContent = loc.desc;
   }
 });
+
 currentLang = getLang();
 mockupCtrl.setLang(currentLang);
-selectProject(initProj, { inspectPcb: initInspectPcb, instantCamera: true });
+selectProject(initProj, {
+  inspectPcb: initInspectPcb,
+  raasPhase: initRaasPhase,
+  instantCamera: true
+});
 
-// Project switching pills
 document.addEventListener('click', (e) => {
   const pill = e.target.closest('.project-pill[data-at-proj]');
   if (!pill) return;
   selectProject(pill.dataset.atProj, { inspectPcb: false, instantCamera: false });
 });
 
-// Right bench tabs (Live Control vs Studio Render Gallery)
 document.querySelectorAll('.bench-tab').forEach((tab) => {
   tab.addEventListener('click', () => {
     currentBenchTab = tab.dataset.benchTab;
@@ -159,7 +247,6 @@ document.querySelectorAll('.bench-tab').forEach((tab) => {
   });
 });
 
-// Automarine 6S PDB Extract & Zoom Quick Button
 if (extractBtn) {
   extractBtn.addEventListener('click', () => {
     if (currentProject !== 'automarine') return;
@@ -170,7 +257,6 @@ if (extractBtn) {
   });
 }
 
-// 3D Stage Controls
 const explodeRange = document.getElementById('explodeRange');
 const explodePct = document.getElementById('explodePct');
 if (explodeRange) {

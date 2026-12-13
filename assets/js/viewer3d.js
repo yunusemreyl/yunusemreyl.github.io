@@ -3,16 +3,17 @@ import { OrbitControls } from '../vendor/OrbitControls.js';
 import { BUILDERS, HOTSPOTS, CAMERA_PRESETS } from './models3d.js';
 
 export class HardwareViewer3D {
-  constructor(stageEl, hotspotLayerEl, onHotspotSelect) {
+  constructor(stageEl, hotspotLayerEl, onHotspotSelect, onTelemetry) {
     this.stageEl = stageEl;
     this.hotspotLayerEl = hotspotLayerEl;
     this.onHotspotSelect = onHotspotSelect;
+    this.onTelemetry = onTelemetry;
     this.currentKey = 'automarine';
     this.explode = 0;
     this.targetExplode = 0;
     this.wireframe = false;
     this.motion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.autoOrbit = this.motion;
+    this.autoOrbit = false;
     this.pcbExtracted = false;
     this.pcbExtractAnim = 0;
     this.activeHotspotId = 1;
@@ -20,6 +21,7 @@ export class HardwareViewer3D {
     this.rafId = 0;
     this.disposed = false;
     this.camAnim = null;
+    this.lastTelemetrySent = 0;
 
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(40, 1.4, 0.1, 100);
@@ -75,12 +77,11 @@ export class HardwareViewer3D {
 
     this.clock = new THREE.Clock();
     this.resize();
-    this.setProject('automarine');
+    this.setProject('raas');
     this.start();
   }
 
   setupLights() {
-    // Bright daylight architectural studio lighting
     const hemi = new THREE.HemisphereLight(0xffffff, 0xd8d3c8, 1.35);
     this.scene.add(hemi);
 
@@ -131,6 +132,10 @@ export class HardwareViewer3D {
     };
   }
 
+  shouldAutoOrbit() {
+    return this.motion && !this.pcbExtracted && this.currentKey !== 'raas';
+  }
+
   setProject(key, opts = {}) {
     if (this.disposed || !BUILDERS[key]) return;
     this.currentKey = key;
@@ -159,17 +164,20 @@ export class HardwareViewer3D {
     }
 
     this.controls.update();
-    this.autoOrbit = this.motion && !this.pcbExtracted;
+    this.autoOrbit = this.shouldAutoOrbit();
     this.rebuildHotspots();
     if (this.currentBuild.setExplode) {
       this.currentBuild.setExplode(this.explode, this.pcbExtractAnim);
+    }
+    if (this.currentBuild.getTelemetry && this.onTelemetry) {
+      this.onTelemetry(this.currentKey, this.currentBuild.getTelemetry());
     }
   }
 
   setPcbExtracted(extracted) {
     if (this.disposed || this.currentKey !== 'automarine') return;
     this.pcbExtracted = Boolean(extracted);
-    this.autoOrbit = !this.pcbExtracted && this.motion;
+    this.autoOrbit = this.shouldAutoOrbit();
     const preset = this.pcbExtracted ? CAMERA_PRESETS.automarinePcb : CAMERA_PRESETS.automarine;
     this.flyTo(preset.pos, preset.target);
   }
@@ -232,7 +240,7 @@ export class HardwareViewer3D {
 
   setMotion(flag) {
     this.motion = flag;
-    this.autoOrbit = flag && !this.pcbExtracted;
+    this.autoOrbit = this.shouldAutoOrbit();
   }
 
   applyMockupState(state) {
@@ -243,6 +251,9 @@ export class HardwareViewer3D {
       if (state.pcbExtracted !== this.pcbExtracted) {
         this.setPcbExtracted(state.pcbExtracted);
       }
+    }
+    if (this.currentBuild && this.currentBuild.getTelemetry && this.onTelemetry) {
+      this.onTelemetry(this.currentKey, this.currentBuild.getTelemetry());
     }
   }
 
@@ -273,7 +284,7 @@ export class HardwareViewer3D {
     this.explode = 0;
     const p = CAMERA_PRESETS[this.currentKey] || { pos: [4.0, 2.3, 4.2], target: [0, 0.5, 0] };
     this.flyTo(p.pos, p.target);
-    this.autoOrbit = this.motion;
+    this.autoOrbit = this.shouldAutoOrbit();
   }
 
   onKey(e) {
@@ -315,7 +326,6 @@ export class HardwareViewer3D {
       const dt = Math.min(this.clock.getDelta(), 0.05);
       const t = this.clock.elapsedTime;
 
-      // Smooth camera preset animation
       if (this.camAnim) {
         const k = Math.min(1, dt * 6.5);
         this.camera.position.lerp(this.camAnim.toPos, k);
@@ -332,7 +342,6 @@ export class HardwareViewer3D {
         this.camera.position.copy(this.controls.target).add(off);
       }
 
-      // Automarine: either explicit extract button OR manual close zoom pulls the 6S PDB out
       let targetPcb = this.pcbExtracted ? 1 : 0;
       if (this.currentKey === 'automarine' && !this.pcbExtracted) {
         const dist = this.camera.position.distanceTo(this.controls.target);
@@ -348,6 +357,10 @@ export class HardwareViewer3D {
         }
         if (this.motion && this.currentBuild.update) {
           this.currentBuild.update(dt, t);
+        }
+        if (this.onTelemetry && this.currentBuild.getTelemetry && t - this.lastTelemetrySent > 0.08) {
+          this.lastTelemetrySent = t;
+          this.onTelemetry(this.currentKey, this.currentBuild.getTelemetry());
         }
       }
 

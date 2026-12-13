@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>3D &amp; Mockup Atölyesi — Yunus Emre Yılmaz</title>
-<meta name="description" content="Automarine 6S İDA (+ çıkarılabilir 6S PDB PCB), RAAS Robotik Platformu ve OMEN Space için 360° etkileşimli 3D donanım atölyesi.">
+<meta name="description" content="RAAS 3 mobil robot ArUco senaryosu, çıkarılabilir 6S PDB kartlı Automarine İDA ve OMEN Space v2.8.2 için 360° 3D atölye.">
 <link rel="icon" href="avatar.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <script type="importmap">
 {
   "imports": {
@@ -26,10 +26,10 @@
 <header class="site-header">
   <div class="wrap hdr-in">
     <a class="brand" href="index.html">
-      <img src="avatar.png" alt="Yunus Emre Yılmaz" width="36" height="36">
+      <span class="brand-mark" aria-hidden="true">YE</span>
       <div class="brand-meta">
         <span class="brand-name">Yunus Emre Yılmaz</span>
-        <span class="brand-tag" data-i="brandTag">EEM · Gömülü &amp; Linux</span>
+        <span class="brand-tag" data-i="brandTag">MAKÜ · EEM Öğrencisi</span>
       </div>
     </a>
 
@@ -47,7 +47,7 @@
         <button type="button" class="lang-btn" data-lang="de">DE</button>
       </div>
       <button type="button" id="menuBtn" class="menu-btn" aria-label="Menüyü aç/kapat" aria-expanded="false">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <i data-lucide="menu"></i>
       </button>
     </div>
   </div>
@@ -62,9 +62,9 @@
 <main id="main">
   <section class="atelier-bar">
     <div class="wrap">
-      <div class="kicker-line" data-i="atKicker">Ayrı Stüdyo Sayfası · Three.js PBR</div>
-      <h1 style="font-size:clamp(1.85rem,3vw,2.6rem);margin-bottom:8px;" data-i="atTitle">3D Donanım &amp; Etkileşimli Mockup Atölyesi</h1>
-      <p style="margin:0;color:var(--muted);max-width:66ch;" data-i="atSub"></p>
+      <div class="kicker-line" data-hero-anim data-i="atKicker">Ayrı Stüdyo Sayfası · Three.js 3D</div>
+      <h1 style="font-size:clamp(1.85rem,3vw,2.65rem);margin-bottom:8px;" data-hero-anim data-i="atTitle">Etkileşimli 3D Mockup Atölyesi</h1>
+      <p style="margin:0;color:var(--muted);max-width:66ch;" data-hero-anim data-i="atSub"></p>
 
       <div id="projectPills" class="project-pills" role="tablist" aria-label="3D modeller"></div>
     </div>
@@ -76,17 +76,31 @@
         <div class="stage-panel">
           <div id="viewerStage" class="viewport-stage" tabindex="0" aria-label="360° Etkileşimli 3D donanım sahnesi">
             <div class="hud-top">
-              <span class="hud-chip" id="stageProjectTag">Automarine · 6S İDA</span>
-              <span class="hud-chip" data-i="hudHint">Sürükle: 360° · Tekerlek: Yakınlaş · Ok Tuşları</span>
+              <span class="hud-chip" id="stageProjectTag">RAAS · ArUco Platformu</span>
+              <span class="hud-chip" data-i="hudHint">Sürükle: 360° · Tekerlek: Yakınlaş · Oklar</span>
             </div>
+
             <div id="pcbQuickWrap" class="pcb-quick-wrap">
               <button type="button" id="extractPcbBtn" class="pcb-extract-btn" aria-pressed="false" data-i="extractPcbOn">6S PDB İçeride — Yakınlaşıp Çıkar</button>
             </div>
+
             <div id="hotspotLayer" class="hotspot-layer"></div>
             <div class="hotspot-card" aria-live="polite">
-              <strong id="hotspotTitle">1. Elektronik Bölmesi</strong>
+              <strong id="hotspotTitle">1. Bölge</strong>
               <p id="hotspotDesc"></p>
             </div>
+          </div>
+
+          <div id="raasCommsHud" class="raas-comms-hud" hidden aria-live="polite">
+            <div class="raas-hud-head">
+              <span class="raas-hud-title">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span id="raasHudTitle">ROBOTLAR ARASI HABERLEŞME · 3/3</span>
+              </span>
+              <span id="raasDistChip" class="raas-dist-badge">QR: 146 cm</span>
+            </div>
+            <div id="raasHudLines" class="raas-hud-log"></div>
+            <div id="raasHudPlan" class="raas-hud-plan"></div>
           </div>
 
           <div class="controls-3d">
@@ -108,13 +122,13 @@
 
         <aside class="bench-panel">
           <div class="bench-head">
-            <h3 id="benchTitle">Automarine (6S İDA)</h3>
-            <span id="benchBadge" class="badge badge-teal">Aktif</span>
+            <h3 id="benchTitle">RAAS · ArUco Platformu</h3>
+            <span id="benchBadge" class="badge badge-amber">Bitirme</span>
           </div>
 
           <div class="bench-tabs" role="tablist">
-            <button type="button" class="bench-tab on" data-bench-tab="sim" data-i="tabSim">Canlı Kontrol &amp; Simülasyon</button>
-            <button type="button" class="bench-tab" data-bench-tab="gallery" data-i="tabGallery">Stüdyo Render &amp; Şema</button>
+            <button type="button" class="bench-tab on" data-bench-tab="sim" data-i="tabSim">Canlı Kontrol &amp; Senaryo</button>
+            <button type="button" class="bench-tab" data-bench-tab="gallery" data-i="tabGallery">Fotoğraf &amp; Şemalar</button>
           </div>
 
           <p id="benchDesc" class="bench-desc"></p>
@@ -134,7 +148,7 @@
 <footer id="contact" class="site-footer">
   <div class="wrap foot-grid">
     <div>
-      <strong data-i="footerLoc">Denizli / Burdur, Türkiye · Elektrik-Elektronik Mühendisliği</strong>
+      <strong data-i="footerLoc">Denizli / Burdur · Elektrik-Elektronik Mühendisliği Öğrencisi</strong>
       <p style="font-size:14px;color:var(--muted);margin:4px 0 0" data-i="footerDesc"></p>
     </div>
     <div class="foot-links">
@@ -156,6 +170,10 @@
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
 <script type="module" src="assets/js/atelier.js"></script>
 </body>
 </html>

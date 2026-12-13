@@ -1,15 +1,25 @@
 export function createMockupController(containerEl, onStateChange) {
-  let activeProj = 'automarine';
+  let activeProj = 'raas';
   let activeLang = 'tr';
+  let jumpNonce = 0;
 
   const state = {
     automarine: { left: 42, right: 42, estop: false, pcbExtracted: false },
-    raas: { activeRover: 0, autoScan: true, targetZone: 1 },
-    omenspace: { profile: 'Balanced', cpuFan: 65, gpuFan: 68, rgbColor: '#1d4ed8' }
+    raas: {
+      playing: true,
+      speed: 1.0,
+      jumpPhase: null,
+      jumpNonce: 0,
+      telemetry: { phase: 'approach', distCm: 146, headingDeg: 0, stepIndex: 0 }
+    },
+    omenspace: { profile: 'Balanced', cpuFan: 65, gpuFan: 68, rgbColor: '#1b4d3e' }
   };
 
-  function emit() {
-    if (onStateChange) onStateChange(activeProj, state[activeProj]);
+  function emit(clearJump = false) {
+    if (onStateChange) onStateChange(activeProj, { ...state[activeProj] });
+    if (clearJump && state.raas.jumpPhase) {
+      state.raas.jumpPhase = null;
+    }
   }
 
   function render() {
@@ -89,77 +99,104 @@ export function createMockupController(containerEl, onStateChange) {
     });
   }
 
+  function phaseLabel(phase, isTr, isDe) {
+    const map = {
+      approach: isTr ? 'Düz İlerleme' : isDe ? 'Geradeaus' : 'Straight',
+      negotiate: isTr ? '10 cm Anlaşma' : isDe ? '10 cm Abgleich' : '10 cm Agree',
+      turn1: isTr ? '1. Sağa Dönüş' : isDe ? '1. Rechts 90°' : '1st Right 90°',
+      shift: isTr ? 'Yanal Geçiş' : isDe ? 'Spurwechsel' : 'Side Shift',
+      turn2: isTr ? '2. Sağa Dönüş' : isDe ? '2. Rechts 90°' : '2nd Right 90°',
+      return: isTr ? 'Dönüş Hattı' : isDe ? 'Rückfahrt' : 'Return'
+    };
+    return map[phase] || phase;
+  }
+
   function renderRaas() {
     const s = state.raas;
+    const t = s.telemetry || { phase: 'approach', distCm: 146, headingDeg: 0 };
     const isTr = activeLang === 'tr';
-    const names = ['Rover #01', 'Rover #02', 'Rover #03'];
-    const zones = isTr
-      ? ['Z1 · Sol Şerit', 'Z2 · Orta Saha', 'Z3 · Sağ Şerit', 'Z4 · Dönüş']
-      : ['Z1 · West Lane', 'Z2 · Center', 'Z3 · East Lane', 'Z4 · Return'];
+    const isDe = activeLang === 'de';
+
+    const jumps = [
+      { id: 'approach', label: isTr ? 'Başlangıç (Düz)' : isDe ? 'Start' : 'Start (Straight)' },
+      { id: 'negotiate', label: isTr ? '10 cm Anlaşma' : isDe ? '10 cm Abgleich' : '10 cm Consensus' },
+      { id: 'turn1', label: isTr ? '1. Sağa (90°)' : isDe ? '1. Rechts (90°)' : '1st Right (90°)' },
+      { id: 'turn2', label: isTr ? '2. Sağa (90°)' : isDe ? '2. Rechts (90°)' : '2nd Right (90°)' }
+    ];
 
     containerEl.innerHTML = `
       <div class="sim-box">
         <div class="sim-kpis">
-          <div class="sim-kpi"><small>ArUco Tracker</small><strong>ID #0${s.activeRover + 1} · 30 FPS</strong></div>
-          <div class="sim-kpi"><small>Active Zone</small><strong>Zone 0${s.targetZone + 1}</strong></div>
-          <div class="sim-kpi"><small>Fleet Coverage</small><strong>${s.autoScan ? '88% Live' : 'Paused'}</strong></div>
+          <div class="sim-kpi"><small>${isTr ? 'QR Mesafe' : 'QR Dist'}</small><strong id="raasKpiDist">${t.distCm} cm</strong></div>
+          <div class="sim-kpi"><small>${isTr ? 'Aktif Faz' : 'Phase'}</small><strong id="raasKpiPhase">${phaseLabel(t.phase, isTr, isDe)}</strong></div>
+          <div class="sim-kpi"><small>${isTr ? 'Yön / Eşzaman' : 'Heading'}</small><strong id="raasKpiHead">${t.headingDeg}° · 3/3</strong></div>
         </div>
 
         <div class="sim-row">
           <div class="sim-label-row">
-            <span>${isTr ? 'Aktif Mobil Robot Seçimi' : 'Active Autonomous Rover'}</span>
+            <span>${isTr ? 'Anlık Adıma Atla (3 Robot Aynı Anda)' : isDe ? 'Zu Phase springen' : 'Jump to Synchronized Phase'}</span>
           </div>
           <div class="seg-btns">
-            ${names.map((nm, i) => `
-              <button type="button" class="seg-btn ${s.activeRover === i ? 'on' : ''}" data-r-rover="${i}">${nm}</button>
+            ${jumps.map((j) => `
+              <button type="button" class="seg-btn ${t.phase === j.id ? 'on' : ''}" data-r-jump="${j.id}">${j.label}</button>
             `).join('')}
           </div>
         </div>
 
         <div class="sim-row">
           <div class="sim-label-row">
-            <span>${isTr ? 'LED Hedef Bölgesi (Görev Paylaşımı)' : 'LED Waypoint Allocation Zone'}</span>
+            <span>${isTr ? 'Oynatma & Hız' : isDe ? 'Steuerung' : 'Playback & Speed'}</span>
           </div>
           <div class="seg-btns">
-            ${zones.map((zn, i) => `
-              <button type="button" class="seg-btn ${s.targetZone === i ? 'on' : ''}" data-r-zone="${i}">${zn}</button>
-            `).join('')}
-          </div>
-        </div>
-
-        <div class="sim-row">
-          <div class="sim-label-row">
-            <span>${isTr ? 'Otonom Kapsama Döngüsü' : 'Autonomous Coverage Loop'}</span>
-          </div>
-          <div class="seg-btns">
-            <button type="button" class="seg-btn ${s.autoScan ? 'on' : ''}" data-r-toggle="1">
-              ${s.autoScan ? (isTr ? 'Devriye Aktif' : 'Patrol Active') : (isTr ? 'Beklemede' : 'Paused')}
+            <button type="button" class="seg-btn ${s.playing ? 'on' : ''}" data-r-play="1">
+              ${s.playing ? (isTr ? 'Oynatılıyor (Duraklat)' : 'Playing (Pause)') : (isTr ? 'Duraklatıldı (Devam Et)' : 'Paused (Play)')}
             </button>
+            ${[0.75, 1.0, 1.5].map((sp) => `
+              <button type="button" class="seg-btn ${s.speed === sp ? 'on' : ''}" data-r-speed="${sp}">${sp}×</button>
+            `).join('')}
           </div>
         </div>
       </div>
     `;
 
-    containerEl.querySelectorAll('[data-r-rover]').forEach((b) => {
+    containerEl.querySelectorAll('[data-r-jump]').forEach((b) => {
       b.addEventListener('click', () => {
-        s.activeRover = Number(b.dataset.rRover);
-        renderRaas();
-        emit();
+        jumpNonce += 1;
+        s.jumpPhase = b.dataset.rJump;
+        s.jumpNonce = jumpNonce;
+        emit(true);
       });
     });
 
-    containerEl.querySelectorAll('[data-r-zone]').forEach((b) => {
-      b.addEventListener('click', () => {
-        s.targetZone = Number(b.dataset.rZone);
-        renderRaas();
-        emit();
-      });
-    });
-
-    containerEl.querySelector('[data-r-toggle]')?.addEventListener('click', () => {
-      s.autoScan = !s.autoScan;
+    containerEl.querySelector('[data-r-play]')?.addEventListener('click', () => {
+      s.playing = !s.playing;
       renderRaas();
       emit();
+    });
+
+    containerEl.querySelectorAll('[data-r-speed]').forEach((b) => {
+      b.addEventListener('click', () => {
+        s.speed = Number(b.dataset.rSpeed || 1);
+        renderRaas();
+        emit();
+      });
+    });
+  }
+
+  function updateRaasTelemetry(tel) {
+    if (!tel) return;
+    state.raas.telemetry = tel;
+    if (activeProj !== 'raas') return;
+    const isTr = activeLang === 'tr';
+    const isDe = activeLang === 'de';
+    const distEl = document.getElementById('raasKpiDist');
+    const phaseEl = document.getElementById('raasKpiPhase');
+    const headEl = document.getElementById('raasKpiHead');
+    if (distEl) distEl.textContent = `${tel.distCm} cm`;
+    if (phaseEl) phaseEl.textContent = phaseLabel(tel.phase, isTr, isDe);
+    if (headEl) headEl.textContent = `${tel.headingDeg}° · 3/3`;
+    containerEl.querySelectorAll('[data-r-jump]').forEach((b) => {
+      b.classList.toggle('on', b.dataset.rJump === tel.phase);
     });
   }
 
@@ -168,10 +205,10 @@ export function createMockupController(containerEl, onStateChange) {
     const isTr = activeLang === 'tr';
     const profiles = ['Eco', 'Balanced', 'Performance'];
     const colors = [
+      { hex: '#1b4d3e', label: 'Forest Pine' },
+      { hex: '#b45309', label: 'Terracotta' },
       { hex: '#1d4ed8', label: 'Cobalt' },
-      { hex: '#0f766e', label: 'Teal' },
-      { hex: '#e11d48', label: 'OMEN Crimson' },
-      { hex: '#b45309', label: 'Amber' },
+      { hex: '#e11d48', label: 'Crimson' },
       { hex: '#64748b', label: 'Neutral White' }
     ];
 
@@ -260,7 +297,7 @@ export function createMockupController(containerEl, onStateChange) {
     setProject(id) {
       activeProj = id;
       render();
-      emit();
+      emit(true);
     },
     setLang(l) {
       activeLang = l;
@@ -270,6 +307,14 @@ export function createMockupController(containerEl, onStateChange) {
       state.automarine.pcbExtracted = Boolean(flag);
       if (activeProj === 'automarine') renderAutomarine();
     },
+    setRaasJump(phase) {
+      if (!phase) return;
+      jumpNonce += 1;
+      state.raas.jumpPhase = phase;
+      state.raas.jumpNonce = jumpNonce;
+      if (activeProj === 'raas') emit(true);
+    },
+    updateRaasTelemetry,
     getState(id) {
       return state[id || activeProj];
     }
